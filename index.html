@@ -324,6 +324,9 @@ section{position:relative;z-index:1}
 .drop .icon{width:26px;height:26px;color:#8FC2FF;margin-inline:auto;stroke-width:1.6}
 .drop .t{margin-top:8px;font-size:14.5px;font-weight:600}
 .drop .s{margin-top:4px;font-size:12.5px;color:var(--muted)}
+.drop.invalid{border-color:#FF8E7A;background:rgba(255,142,122,.07)}
+.shot-err{display:none;margin-top:8px;font-size:12.5px;color:#FF8E7A}
+.shot-err.show{display:block}
 .preview{display:none;margin-top:12px;border-radius:var(--r-md);border:1px solid var(--line-2);overflow:hidden;background:rgba(0,0,0,.35)}
 .preview.on{display:block}
 .preview img{width:100%;max-height:260px;object-fit:contain;background:#060B12}
@@ -676,6 +679,7 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
             <div class="s">PNG أو JPG — أقصى حجم 8 ميجا، وبتفضل على جهازك</div>
           </label>
           <input id="inShot" type="file" accept="image/*" hidden>
+          <p class="shot-err" id="shotErr">ارفع صورة التحويل الأول — من غيرها مفيش تأكيد للحجز.</p>
 
           <div class="preview" id="preview">
             <img id="previewImg" alt="معاينة سكرين شوت التحويل">
@@ -1062,6 +1066,8 @@ input.addEventListener("change", () => {
     $("#previewSize").textContent = Math.max(1, Math.round(f.size / 1024)) + " KB";
     $("#preview").classList.add("on");
     drop.querySelector(".t").textContent = "تم اختيار الصورة — اضغط لتغييرها";
+    drop.classList.remove("invalid");
+    $("#shotErr").classList.remove("show");
     updateSendState();
   };
   reader.onerror = () => showToast("مقدرتش أقرأ الصورة — جرّب صورة تانية");
@@ -1129,7 +1135,12 @@ function fieldState() {
 function updateSendState() {
   const s = fieldState();
   const ready = s.pkg && s.name && s.phone && s.grade && s.shot;
-  const mark = (id, ok, t) => { if (t) $(id).classList.toggle("invalid", !ok); };
+  const mark = (id, ok, t) => {
+    if (!t) return;
+    const f = $(id); f.classList.toggle("invalid", !ok);
+    const c = f.querySelector("input,select");
+    if (c) c.setAttribute("aria-invalid", String(!ok));
+  };
   mark("#fName", s.name, touched.name);
   mark("#fPhone", s.phone, touched.phone);
   mark("#fGrade", s.grade, touched.grade);
@@ -1181,7 +1192,13 @@ $("#sendBtn").addEventListener("click", () => {
       : $("#fPhone").classList.contains("invalid") ? $("#fPhone")
       : $("#fGrade").classList.contains("invalid") ? $("#fGrade") : null;
     if (firstBad) { firstBad.scrollIntoView({ behavior: "smooth", block: "center" }); firstBad.querySelector("input,select").focus({ preventScroll: true }); }
-    else if (!s.shot) drop.scrollIntoView({ behavior: "smooth", block: "center" });
+    else if (!s.shot) {
+      drop.classList.add("invalid");
+      $("#shotErr").classList.add("show");
+      drop.scrollIntoView({ behavior: "smooth", block: "center" });
+      showToast("ارفع صورة التحويل الأول — هي اللي بتأكد الحجز");
+      return;
+    }
     showToast("لسه فيه بيانات ناقصة");
     return;
   }
