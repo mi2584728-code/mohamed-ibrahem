@@ -1463,9 +1463,7 @@ $("#sendBtn").addEventListener("click", () => {
   btn.disabled = true;
   const afterWa = $("#afterWa");
   if (afterWa) afterWa.href = url;
-  let win = null;
-  try { win = window.open(url, "_blank", "noopener"); } catch (e) { win = null; }
-  if (!win) { try { window.location.href = url; } catch (e) {} }
+  try { window.open(url, "_blank", "noopener"); } catch (e) {}
   log.push(now); writeStore(SENDLOG_KEY, log);
   books.push({
     code: state.ref, ts: now, name: nameEl.value.trim(), phone: phone,
@@ -1474,7 +1472,7 @@ $("#sendBtn").addEventListener("click", () => {
   writeStore(BOOKS_KEY, books);
   $("#afterRef").textContent = state.ref;
   $("#afterSend").classList.add("show");
-  showToast("فتحنا واتساب — ابعت الصورة في نفس المحادثة");
+  showToast("فتحنا واتساب — ابعت الصورة في نفس المحادثة. لو مفتحش، دوس اللينك اللي تحت");
   setTimeout(() => { btn.disabled = false; }, 4000);
 });
 
