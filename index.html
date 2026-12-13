@@ -6,6 +6,7 @@
 <title>محمد إبراهيم — حصص ICT وبرمجة | مراجعة منصة كيريو للثانوي</title>
 <meta name="description" content="حصص ICT وبرمجة مع المهندس محمد إبراهيم لمدارس اللغات: مراجعة منصة كيريو أونلاين للثانوي (4 ساعات — 200 جنيه)، وحصص سنتر في سموحة — ثانوي 75، إعدادي 65، ابتدائي 50 جنيه. احجز حصتك.">
 <meta name="theme-color" content="#070E18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232E8BFF'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='22' font-weight='700' fill='%23fff' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="محمد إبراهيم — حصص ICT وبرمجة">
 <meta property="og:description" content="مراجعة منصة كيريو أونلاين للثانوي، وحصص سنتر لمدارس اللغات — ثانوي وإعدادي وابتدائي. احجز حصتك.">
 <link rel="canonical" href="https://mi2584728-code.github.io/mohamed-ibrahem/">
@@ -102,6 +103,26 @@ p{margin:0}
 @media(max-width:620px){.head-cta .ghost{display:none}.head-in{height:64px}}
 @media(max-width:420px){.brand-sub{display:none}}
 .head-nav{display:none;gap:26px;font-size:15px;color:#C3D2E2}
+.nav-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:#DCE8F5;cursor:pointer}
+.nav-btn:focus-visible{outline:2px solid #2E8BFF;outline-offset:2px}
+.nav-btn i{display:block;width:18px;height:2px;background:#DCE8F5;border-radius:2px;position:relative}
+.nav-btn i::before,.nav-btn i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:#DCE8F5;border-radius:2px}
+.nav-btn i::before{top:-6px}
+.nav-btn i::after{top:6px}
+.nav-panel{position:fixed;inset-inline:0;top:0;z-index:80;background:#0B1626;border-bottom:1px solid var(--line-2);
+  padding:14px 18px 20px;transform:translateY(-102%);transition:transform .28s ease;box-shadow:0 30px 60px -30px #000}
+.nav-panel.open{transform:none}
+.nav-panel .np-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.nav-panel .np-title{font-family:var(--display);font-size:14px;color:#93A7BC}
+.nav-panel .np-close{width:40px;height:40px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:#DCE8F5;cursor:pointer;font-size:18px;line-height:1}
+.nav-panel a{display:flex;align-items:center;justify-content:space-between;padding:14px 6px;border-bottom:1px solid rgba(255,255,255,.06);
+  color:#EAF1F9;font-size:16px;text-decoration:none}
+.nav-panel a:last-of-type{border-bottom:0}
+.nav-panel .np-cta{display:grid;gap:10px;margin-top:14px}
+.nav-panel .np-cta .btn{width:100%}
+@media(max-width:899px){.nav-btn{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){.nav-panel{transition:none}}
 .head-nav a{transition:color .2s}
 .head-nav a:hover{color:#fff}
 .head-cta{display:flex;align-items:center;gap:10px}
@@ -517,6 +538,9 @@ footer{position:relative;z-index:1;margin-top:70px;border-top:1px solid var(--li
       <a href="#faq">أسئلة</a>
       <a href="check.html">تحقق من حجزك</a>
     </nav>
+    <button class="nav-btn" id="navBtn" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="افتح قائمة التنقل">
+      <i aria-hidden="true"></i>
+    </button>
     <div class="head-cta">
       <a class="btn sm ghost" data-wa-question href="#" target="_blank" rel="noopener">
         <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> اسأل
@@ -525,6 +549,24 @@ footer{position:relative;z-index:1;margin-top:70px;border-top:1px solid var(--li
     </div>
   </div>
 </header>
+
+<div class="nav-panel" id="navPanel" role="dialog" aria-modal="false" aria-label="قائمة التنقل">
+  <div class="np-head">
+    <span class="np-title">روح على</span>
+    <button class="np-close" id="navClose" type="button" aria-label="اقفل القائمة">✕</button>
+  </div>
+  <a href="#packages">الباقات والأسعار</a>
+  <a href="#booking">الحجز والدفع</a>
+  <a href="#about">عن المهندس</a>
+  <a href="#faq">أسئلة متكررة</a>
+  <a href="check.html">تحقق من حجزك</a>
+  <div class="np-cta">
+    <a class="btn" href="#booking">احجز حصتك</a>
+    <a class="btn ghost" data-wa-question href="#" target="_blank" rel="noopener">
+      <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> اسأل على واتساب
+    </a>
+  </div>
+</div>
 
 <main id="main">
 <section class="hero">
@@ -977,6 +1019,21 @@ function makeRef() {
   let s = "";
   for (let i = 0; i < 4; i++) s += abc[Math.floor(Math.random() * abc.length)];
   return "MI-" + s;
+}
+
+/* ---------- mobile menu ---------- */
+const navBtn = $("#navBtn"), navPanel = $("#navPanel"), navClose = $("#navClose");
+function setNav(open) {
+  navPanel.classList.toggle("open", open);
+  navBtn.setAttribute("aria-expanded", String(open));
+  document.body.style.overflow = open ? "hidden" : "";
+  if (open) { const f = navPanel.querySelector("a"); if (f) f.focus({ preventScroll: true }); }
+}
+if (navBtn) {
+  navBtn.addEventListener("click", () => setNav(!navPanel.classList.contains("open")));
+  navClose.addEventListener("click", () => { setNav(false); navBtn.focus(); });
+  navPanel.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setNav(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && navPanel.classList.contains("open")) { setNav(false); navBtn.focus(); } });
 }
 
 /* ---------- packages ---------- */
