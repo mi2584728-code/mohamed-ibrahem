@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محمد إبراهيم — حصص ICT وبرمجة</title>
-<meta name="description" content="حصص ICT وبرمجة مع المهندس محمد إبراهيم. مراجعة منصة كيريو 17 فصل، من رابعة ابتدائي للجامعة. احجز حصتك أونلاين أو في سنتر سوبر ستار.">
+<title>محمد إبراهيم — حصص ICT وبرمجة | مراجعة منصة كيريو للثانوي</title>
+<meta name="description" content="حصص ICT وبرمجة مع المهندس محمد إبراهيم: مراجعة منصة كيريو (17 فصل) لطلبة الثانوي، ومسار عام لتأسيس البرمجة من رابعة ابتدائي للجامعة. احجز حصتك أونلاين أو في سنتر سوبر ستار.">
 <meta name="theme-color" content="#070E18">
 <meta property="og:title" content="محمد إبراهيم — حصص ICT وبرمجة">
-<meta property="og:description" content="مراجعة منصة كيريو، شرح برمجة من رابعة ابتدائي للجامعة. احجز حصتك.">
+<meta property="og:description" content="مراجعة منصة كيريو للثانوي ومسار عام لتأسيس البرمجة. احجز حصتك أونلاين أو حضوري.">
+<link rel="canonical" href="https://mi2584728-code.github.io/mohamed-ibrahem/">
+<meta property="og:url" content="https://mi2584728-code.github.io/mohamed-ibrahem/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -409,8 +413,61 @@ footer{position:relative;z-index:1;margin-top:70px;border-top:1px solid var(--li
 }
 .toast.show{transform:translate(-50%,0)}
 </style>
+<style>
+/* ---------- v2 additions ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:200;padding:10px 16px;border-radius:10px;background:var(--warm);color:#1A0E02;font-weight:700;transition:top .2s}
+.skip:focus{top:12px}
+.hint{margin-top:7px;font-size:12.5px;color:#8FA3B8;line-height:1.7}
+.hint b{color:#CFE0F2;font-weight:600}
+.pkg.wide{grid-column:1/-1;display:block;padding:22px 24px}
+.wide-in{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;justify-content:space-between}
+.wide-main{flex:1 1 320px;min-width:0}
+.wide-side{display:flex;align-items:center;gap:18px;flex:0 0 auto}
+.pkg.wide h3{padding-inline-end:26px}
+.pkg.wide .tick{position:absolute;top:20px;inset-inline-start:20px;margin:0}
+.pkg.wide .desc{min-height:0;margin-top:6px}
+.pkg.wide .price{margin-top:0}
+.pkg.wide .foot{margin-top:0;padding-top:0;border-top:0;white-space:nowrap}
+@media(max-width:700px){.pkg.wide .wide-side{width:100%;justify-content:space-between}}
+.pkg.wide .tagset{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pkg.wide .tagset i{font-style:normal;font-size:11.5px;padding:4px 9px;border-radius:7px;border:1px solid var(--line-2);color:#B9CBDD}
+.step .n.done{background:var(--ok);color:#062015}
+.trust{display:grid;gap:12px;margin-top:26px}
+@media(min-width:760px){.trust{grid-template-columns:repeat(3,1fr)}}
+.trust div{padding:16px 18px;border-radius:var(--r-md);border:1px solid var(--line);background:rgba(255,255,255,.028)}
+.trust b{display:flex;align-items:center;gap:8px;font-size:14.5px;color:#fff}
+.trust b i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(46,139,255,.18);color:#8FC2FF;font-style:normal;font-family:var(--mono);font-size:11.5px;font-weight:700}
+.trust p{margin-top:7px;font-size:13px;color:#9DB1C6;line-height:1.75}
+.policy{margin-top:22px;padding:16px 18px;border-radius:var(--r-md);border:1px dashed var(--line-2);background:rgba(255,255,255,.02);font-size:13px;color:#A9BDD2;line-height:1.85}
+.policy b{color:#fff}
+.seg{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);gap:4px}
+.seg button{border:0;background:none;color:#B9CBDD;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+.methods{display:grid;gap:8px;margin-top:10px}
+.methods label{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);font-size:13.5px;cursor:pointer}
+.methods input{accent-color:#2E8BFF;width:16px;height:16px}
+.methods label.on{border-color:rgba(46,139,255,.7);background:rgba(46,139,255,.1)}
+.ref{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(46,139,255,.1);border:1px solid rgba(46,139,255,.35);font-size:13px;color:#CFE0F2}
+.ref b{font-family:var(--mono);font-size:15px;letter-spacing:.06em;color:#fff}
+.totop{position:fixed;inset-inline-end:16px;bottom:86px;z-index:55;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:rgba(13,27,44,.92);color:#DCE8F5;display:none;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}
+.totop.show{display:grid}
+@media(min-width:900px){.totop{bottom:24px}}
+.sticky-info{display:flex;align-items:center;gap:8px;font-size:12px;color:#B9CBDD;overflow:hidden;min-width:0}
+.sticky-info span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky-info b{font-family:var(--mono);color:var(--warm);font-size:14px}
+@media print{
+  body{background:#fff;color:#000}
+  body::before,body::after,.site-head,.mbar,.totop,.toast,.hero .code-card,.final,.copy{display:none!important}
+  .book-wrap{border:1px solid #ccc;box-shadow:none}
+  .pkg{border:1px solid #ccc;background:#fff;color:#000}
+  .pkg h3,.pkg .price .amt{color:#000}
+}
+</style>
 </head>
 <body>
+<a class="skip" href="#packages">تخطَّ إلى الباقات</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 2.9 16.8L1.5 22.5l5.8-1.4A11 11 0 0 0 20.5 3.5Z"/><path d="M8.6 7.4c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.4 4.6 2.7 1 3.2.8 3.8.8.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.4.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1Z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
@@ -419,20 +476,21 @@ footer{position:relative;z-index:1;margin-top:70px;border-top:1px solid var(--li
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></symbol>
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a3 3 0 0 1 3 3v9a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 16.5v-9Z"/><path d="M3 8h15"/><circle cx="16.5" cy="13.5" r="1.2"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
-  <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-up2" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 16h10v4H7z"/></symbol>
 </svg>
 
 <header class="site-head" id="top">
   <div class="wrap head-in">
-    <a class="brand" href="#top" aria-label="محمد إبراهيم">
-      <span class="brand-mark">M.I</span>
+    <a class="brand" href="#top" aria-label="محمد إبراهيم — الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">M.I</span>
       <span>
         <span class="brand-name">محمد إبراهيم</span><br>
         <span class="brand-sub">ICT &amp; PROGRAMMING</span>
       </span>
     </a>
-    <nav class="head-nav">
+    <nav class="head-nav" aria-label="أقسام الصفحة">
       <a href="#packages">الباقات</a>
       <a href="#booking">الحجز</a>
       <a href="#about">عن المهندس</a>
@@ -440,14 +498,14 @@ footer{position:relative;z-index:1;margin-top:70px;border-top:1px solid var(--li
     </nav>
     <div class="head-cta">
       <a class="btn sm ghost" data-wa-question href="#" target="_blank" rel="noopener">
-        <svg class="icon"><use href="#i-wa"/></svg> اسأل
+        <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> اسأل
       </a>
       <a class="btn sm" href="#booking">احجز حصتك</a>
     </div>
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -455,18 +513,18 @@ footer{position:relative;z-index:1;margin-top:70px;border-top:1px solid var(--li
       <h1>افهم البرمجة<br><span class="accent">مش تحفظها</span></h1>
       <p class="hero-lead">
         أنا <b>محمد إبراهيم</b>. بشرح ICT والبرمجة من رابعة ابتدائي لحد الجامعة،
-        وبمرّن الطلبة على منصة كيريو فصلاً بفصل — <b>17 فصل</b> — لحد ما الكود يبقى واضح في دماغك.
+        وبمرّن <b>طلبة الثانوي</b> على منصة كيريو فصلاً بفصل — <b>17 فصل</b> — لحد ما الكود يبقى واضح في دماغك.
       </p>
       <div class="hero-actions">
         <a class="btn" href="#booking">
           احجز حصتك
-          <svg class="icon"><use href="#i-clock"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
         </a>
         <a class="btn ghost" href="#packages">شوف الباقات والأسعار</a>
       </div>
       <div class="hero-meta">
-        <span class="chip"><span class="dot"></span> مراجعة منصة كيريو · 17 فصل</span>
-        <span class="chip warm"><span class="dot"></span> من رابعة ابتدائي للجامعة</span>
+        <span class="chip"><span class="dot"></span> منصة كيريو للثانوي · 17 فصل</span>
+        <span class="chip warm"><span class="dot"></span> مسار عام: رابعة ابتدائي للجامعة</span>
         <span class="chip"><span class="dot"></span> أونلاين أو سنتر سوبر ستار — سموحة</span>
       </div>
     </div>
@@ -475,7 +533,7 @@ footer{position:relative;z-index:1;margin-top:70px;border-top:1px solid var(--li
 <pre class="code-body"><span class="c">// الحصة بتبدأ من هنا</span>
 <span class="k">const</span> student = {
   name: <span class="s">"انت"</span>,
-  level: <span class="s">"أولى ثانوي"</span>,
+  level: <span class="s">"ثانوي"</span>,
   goal: <span class="s">"أفهم مش أحفظ"</span>
 };
 
@@ -494,13 +552,19 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
     <div class="sec-head">
       <span class="eyebrow">الباقات</span>
       <h2>اختار الباقة اللي تناسبك</h2>
-      <p>كل حصة 4 ساعات كاملة — شرح + تدريب على أسئلة المنصة + ملف المذاكرة. الأسعار بالجنيه المصري.</p>
+      <p>كل حصة 4 ساعات كاملة — شرح + تدريب على أسئلة المنصة + ملف مذاكرة. باقات منصة كيريو <b style="color:#fff">للثانوي بس</b>، وفي مسار عام لو انت أصغر أو في الجامعة. الأسعار بالجنيه المصري.</p>
     </div>
-    <div class="pkg-grid" id="pkgGrid" role="group" aria-label="الباقات المتاحة"></div>
+    <div class="pkg-grid" id="pkgGrid" role="radiogroup" aria-label="الباقات المتاحة"></div>
     <p class="pkg-note">
-      <svg class="icon" style="color:#FF9B45;margin-top:4px"><use href="#i-check"/></svg>
+      <svg class="icon" style="color:#FF9B45;margin-top:4px" aria-hidden="true"><use href="#i-check"/></svg>
       <span>الدفع بإنستاباي أو محفظة الكاش على نفس الرقم، وبعد التحويل تبعت سكرين شوت على واتساب عشان يتأكد الحجز.</span>
     </p>
+
+    <div class="trust">
+      <div><b><i>1</i> سعر واحد مكتوب</b><p>المبلغ اللي شايفه هو اللي هتحوّله بالظبط — مفيش رسوم بتتضاف في الآخر ولا مبالغ مخفية.</p></div>
+      <div><b><i>2</i> الدفع على رقمه الشخصي</b><p>إنستاباي أو محفظة كاش على <span class="num" dir="ltr">01223291624</span> — نفس الرقم اللي مكتوب على الصفحة، ومفيش أي وسيط.</p></div>
+      <div><b><i>3</i> التأكيد في واتساب</b><p>تبعت سكرين شوت التحويل، ويتفق معاك على الميعاد في نفس المحادثة. أي سؤال عن التأجيل أو الاسترجاع اسأله قبل ما تحوّل.</p></div>
+    </div>
   </div>
 </section>
 <section class="sec" id="booking" style="padding-top:10px">
@@ -514,89 +578,102 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
     <div class="book-wrap">
       <div class="book-grid">
         <div class="book-col">
-          <div class="step"><span class="n num">1</span><h3>الباقة المختارة</h3></div>
+          <div class="step"><span class="n num" id="n1">1</span><h3>الباقة المختارة</h3></div>
           <div class="summary" id="summaryBox">
             <div class="summary-row"><span>الباقة</span><b id="sumName">—</b></div>
             <div class="summary-row"><span>المدة</span><b id="sumHours">—</b></div>
             <div class="summary-row"><span>طريقة الحضور</span><b id="sumMode">—</b></div>
             <div class="summary-total"><span>المبلغ المطلوب</span><span class="v"><span id="sumPrice">0</span> ج</span></div>
           </div>
+          <div class="ref" id="refBox" hidden>
+            <svg class="icon" style="color:#8FC2FF" aria-hidden="true"><use href="#i-check"/></svg>
+            <span>كود الحجز بتاعك: <b id="refCode">—</b> — بيتبعت مع الرسالة عشان يبقى سهل يتابع حجزك.</span>
+          </div>
 
-          <div class="step" style="margin-top:28px"><span class="n num">2</span><h3>بياناتك</h3></div>
+          <div class="step" style="margin-top:28px"><span class="n num" id="n2">2</span><h3>بياناتك</h3></div>
+
+          <div class="field">
+            <label id="whoLabel">الحجز ده لمين؟</label>
+            <div class="seg" role="group" aria-labelledby="whoLabel">
+              <button type="button" id="whoSelf" aria-pressed="true">لنفسي</button>
+              <button type="button" id="whoKid" aria-pressed="false">لابني / لبنتي</button>
+            </div>
+          </div>
+
           <form id="bookForm" novalidate>
             <div class="field" id="fName">
-              <label for="inName">الاسم <span class="req">*</span></label>
+              <label for="inName" id="nameLabel">الاسم <span class="req">*</span></label>
               <input class="input" id="inName" name="name" type="text" placeholder="اكتب اسمك بالكامل" autocomplete="name" required>
-              <div class="err">اكتب اسمك عشان أعرف مين بيحجز.</div>
+              <div class="err" id="nameErr">اكتب اسمك عشان أعرف مين بيحجز.</div>
             </div>
             <div class="field" id="fPhone">
-              <label for="inPhone">رقم الواتساب <span class="req">*</span></label>
+              <label for="inPhone" id="phoneLabel">رقم الواتساب <span class="req">*</span></label>
               <input class="input num" id="inPhone" name="phone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr" required>
-              <div class="err">رقم مصري صحيح من 11 رقم، مثال: 01012345678</div>
+              <div class="err" id="phoneErr">رقم مصري صحيح من 11 رقم، مثال: 01012345678</div>
             </div>
             <div class="field" id="fGrade">
               <label for="inGrade">الصف الدراسي <span class="req">*</span></label>
-              <select class="select" id="inGrade" name="grade" required>
-                <option value="">اختار الصف</option>
-                <option>رابعة ابتدائي</option>
-                <option>خامسة ابتدائي</option>
-                <option>سادسة ابتدائي</option>
-                <option>أولى إعدادي</option>
-                <option>ثانية إعدادي</option>
-                <option>ثالثة إعدادي</option>
-                <option>أولى ثانوي</option>
-                <option>ثانية ثانوي</option>
-                <option>ثالثة ثانوي</option>
-                <option>جامعة</option>
-                <option>غير كده</option>
-              </select>
-              <div class="err">اختار صفك الدراسي.</div>
+              <select class="select" id="inGrade" name="grade" required></select>
+              <div class="hint" id="gradeHint"></div>
+              <div class="err" id="gradeErr">اختار صفك الدراسي.</div>
+            </div>
+            <div class="field">
+              <label for="inNotes">حاجة تحب تقولها قبل الحصة؟ <span style="color:#7D91A7">(اختياري)</span></label>
+              <input class="input" id="inNotes" name="notes" type="text" placeholder="مثال: محتاج أراجع الفصول 5 و6، أو ميعاد بعد 6 بالليل" maxlength="140">
             </div>
           </form>
 
           <div class="helper">
             <p><b>محتاج تسأل الأول؟</b> لو مش متأكد أنهي باقة تناسبك أو عندك سؤال عن المنهج، كلّمني على واتساب قبل ما تحوّل أي مبلغ.</p>
             <a class="btn ghost sm" data-wa-question href="#" target="_blank" rel="noopener">
-              <svg class="icon"><use href="#i-wa"/></svg> اسأل على واتساب
+              <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> اسأل على واتساب
             </a>
           </div>
         </div>
 
         <div class="book-col">
-          <div class="step"><span class="n num">3</span><h3>حوّل المبلغ</h3></div>
+          <div class="step"><span class="n num" id="n3">3</span><h3>حوّل المبلغ</h3></div>
           <div class="summary-total" style="margin-top:0;padding-top:0;border-top:0">
             <span>المبلغ المطلوب</span><span class="v"><span id="payAmount">0</span> ج</span>
           </div>
 
+          <div class="methods" role="radiogroup" aria-label="طريقة التحويل">
+            <label class="on"><input type="radio" name="method" value="instapay" checked> إنستاباي (InstaPay)</label>
+            <label><input type="radio" name="method" value="wallet"> محفظة كاش (فودافون / إتصالات / أورنج)</label>
+          </div>
+
           <div class="pay">
-            <div class="pay-row">
-              <span class="ic"><svg class="icon"><use href="#i-card"/></svg></span>
+            <div class="pay-row" id="rowInsta">
+              <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span>
               <span class="meta">
                 <span class="k">إنستاباي (InstaPay)</span>
                 <span class="v" id="instaVal">01223291624</span>
               </span>
               <button class="copy" type="button" data-copy="instapay" aria-label="نسخ رقم إنستاباي">
-                <svg class="icon"><use href="#i-copy"/></svg><span>نسخ</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>نسخ</span>
               </button>
             </div>
-            <div class="pay-row">
-              <span class="ic"><svg class="icon"><use href="#i-wallet"/></svg></span>
+            <div class="pay-row" id="rowWallet">
+              <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
               <span class="meta">
                 <span class="k">محفظة الكاش (فودافون كاش / إتصالات / أورنج)</span>
                 <span class="v" id="walletVal">01223291624</span>
               </span>
               <button class="copy" type="button" data-copy="wallet" aria-label="نسخ رقم المحفظة">
-                <svg class="icon"><use href="#i-copy"/></svg><span>نسخ</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>نسخ</span>
               </button>
             </div>
           </div>
+          <button class="btn ghost sm block" id="copyAll" type="button" style="margin-top:10px">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> انسخ بيانات التحويل كاملة
+          </button>
           <p class="pay-hint">الرقم باسم <b style="color:#DCE8F5">محمد إبراهيم</b>. حوّل بالظبط <b style="color:#FFB570"><span id="payAmount2">0</span> جنيه</b>، وبعد التحويل خُد سكرين شوت فيه المبلغ والتاريخ.</p>
 
-          <div class="step" style="margin-top:26px"><span class="n num">4</span><h3>سكرين شوت التحويل</h3></div>
+          <div class="step" style="margin-top:26px"><span class="n num" id="n4">4</span><h3>سكرين شوت التحويل</h3></div>
           <label class="drop" id="drop" for="inShot">
-            <svg class="icon"><use href="#i-up"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
             <div class="t">اضغط واختار صورة التحويل</div>
-            <div class="s">PNG أو JPG — بتفضل على جهازك لحد ما تبعت</div>
+            <div class="s">PNG أو JPG — أقصى حجم 8 ميجا، وبتفضل على جهازك</div>
           </label>
           <input id="inShot" type="file" accept="image/*" hidden>
 
@@ -615,45 +692,53 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
             وانت بتبعت الصورة هناك في ضغطة واحدة.
           </div>
 
-          <button class="btn block" id="sendBtn" style="margin-top:16px">
+          <button class="btn block" id="sendBtn" style="margin-top:16px" aria-describedby="sendNote">
             ابعت الحجز على واتساب
-            <svg class="icon"><use href="#i-wa"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
           </button>
           <p class="send-note" id="sendNote">لازم تختار باقة وتكتب اسمك ورقمك وصفك، وتختار صورة التحويل الأول.</p>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn ghost sm" type="button" id="printBtn" style="flex:1">
+              <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg> احفظ ملخص الحجز PDF
+            </button>
+            <button class="btn ghost sm" type="button" id="shareBtn" style="flex:1">
+              <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> ابعت الصفحة لحد
+            </button>
+          </div>
+          <p class="send-note" id="draftNote" hidden>بياناتك محفوظة على جهازك بس (مش على سيرفر) عشان متكتبهاش تاني — <button type="button" id="clearDraft" style="background:none;border:0;color:#FF9B8A;cursor:pointer;font:inherit;padding:0;text-decoration:underline">امسحها</button></p>
         </div>
       </div>
     </div>
   </div>
 </section>
-
 <section class="sec" id="about">
   <div class="wrap about-grid">
     <div class="about-card reveal">
-      <div class="about-ava">م.إ</div>
+      <div class="about-ava" aria-hidden="true">م.إ</div>
       <h3>محمد إبراهيم</h3>
-      <p class="role">مدرس ICT وبرمجة — من رابعة ابتدائي للجامعة</p>
+      <p class="role">مدرس ICT وبرمجة — الثانوي والمسار العام</p>
       <ul class="about-list">
-        <li><svg class="icon"><use href="#i-check"/></svg><span>منصة كيريو كاملة — 17 فصل</span></li>
-        <li><svg class="icon"><use href="#i-check"/></svg><span>HTML · CSS · JavaScript · Java</span></li>
-        <li><svg class="icon"><use href="#i-check"/></svg><span>حصص أونلاين وحضورية في سموحة</span></li>
-        <li><svg class="icon"><use href="#i-check"/></svg><span>تدريب على أسئلة المنصة والامتحانات</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>منصة كيريو كاملة — 17 فصل (للثانوي)</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>HTML · CSS · JavaScript · Java</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>حصص أونلاين وحضورية في سموحة</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>تدريب على أسئلة المنصة والامتحانات</span></li>
       </ul>
     </div>
     <div class="about-text reveal">
       <span class="eyebrow">عن المهندس</span>
       <h2 style="font-size:clamp(27px,4vw,38px);margin-top:14px">مش هخليك تحفظ كود. هخليك تفهمه.</h2>
       <p style="margin-top:18px">
-        بدرّس ICT والبرمجة، وبشتغل مع الطلبة على منصة كيريو فصل ورا فصل.
+        بدرّس ICT والبرمجة، وبشتغل مع طلبة الثانوي على منصة كيريو فصل ورا فصل.
         الطالب اللي بيحفظ بيخلص الامتحان وينسى؛ اللي بيفهم بيعرف يحل أي سؤال جديد،
         وده اللي بيحصل في الحصة.
       </p>
       <p>
         الحصة 4 ساعات: بنشرح الفكرة، بنمشي على الكود خطوة بخطوة، وبنحل أسئلة المنصة —
-        ومعاك ملف مذاكرة تقدر ترجع له بعد الحصة. بشتغل مع طلبة عربي ولغات،
-        ومع طلبة الجامعة كمان.
+        ومعاك ملف مذاكرة تقدر ترجع له بعد الحصة. بشتغل مع طلبة عربي ولغات.
       </p>
       <p>
-        بدرّس أونلاين من أي مكان، وحضوري في <strong>سنتر سوبر ستار — شارع النصر، سموحة، الإسكندرية</strong>.
+        ولو انت أصغر من الثانوي أو في الجامعة، فيه <strong>مسار عام</strong> لتأسيس البرمجة والـICT
+        من أول مستوى بتاعك. الحضوري في <strong>سنتر سوبر ستار — شارع النصر، سموحة، الإسكندرية</strong>.
       </p>
       <div class="tagrow">
         <span class="tag">JavaScript</span>
@@ -675,28 +760,32 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
     </div>
     <div class="faq">
       <details>
+        <summary>منصة كيريو دي لمين بالظبط؟</summary>
+        <div class="a">للثانوي بس — أولى وتانية وتالتة ثانوي. مش للابتدائي ولا الإعدادي. لو انت في ابتدائي أو إعدادي أو جامعة، اختار «مسار عام» وهو محتوى تاني خالص مش منصة كيريو.</div>
+      </details>
+      <details>
         <summary>بدفع إزاي بالظبط؟</summary>
         <div class="a">تحوّل مبلغ الباقة على إنستاباي أو محفظة الكاش على الرقم 01223291624، وبعدها تختار صورة التحويل من الموبايل وتدوس «ابعت الحجز على واتساب» — الرسالة بتوصل للمهندس ببياناتك، وبتبعت معاها الصورة في نفس المحادثة.</div>
       </details>
       <details>
-        <summary>الحجز بيتأكد امتى؟</summary>
-        <div class="a">بعد ما يوصل التحويل وسكرين شوت على واتساب، بيتم تأكيد الميعاد معاك في نفس المحادثة. لو الميعاد مش متاح، المبلغ بيترجع أو بنحدد ميعاد تاني — على حسب اللي تفضله.</div>
+        <summary>ليه بحوّل على رقم شخصي مش بوابة دفع؟</summary>
+        <div class="a">لأن دي صفحة بسيطة من غير نظام دفع إلكتروني — التحويل بيروح على رقمه الشخصي مباشرة، ومفيش وسيط في النص. لو مش مرتاح للطريقة دي، كلّمه على واتساب قبل ما تحوّل أي مبلغ واتفقوا على الطريقة المناسبة.</div>
+      </details>
+      <details>
+        <summary>أختار «مراجعة الفصول 1–8» ولا الباقة الكاملة؟</summary>
+        <div class="a">الفصول 1–8 هي النص الأول من المنهج في حصة واحدة. لو محتاج المنهج كله، خد حصة لكل نص، أو الباقة الـ3 حصص لو عايز تراجع على مراحل. لو مش عارف، ابعتله على واتساب وهو هيقولك تبدأ منين.</div>
       </details>
       <details>
         <summary>الحصة الأونلاين بتبقى إزاي؟</summary>
         <div class="a">مكالمة فيديو (زووم أو جوجل ميت) مع شير للشاشة، وبنشتغل على منصة كيريو والأسئلة سوا. محتاج نت كويس وموبايل أو لابتوب. لينك الحصة بيتبعت على واتساب قبل الميعاد.</div>
       </details>
       <details>
-        <summary>بتدرّس لمين؟</summary>
-        <div class="a">من رابعة ابتدائي لحد الجامعة — ICT وبرمجة. طلبة المنصة (كيريو) ليهم مراجعة الفصول كاملة، وغيرهم بنبدأ من اللي هو واقف عنده.</div>
-      </details>
-      <details>
-        <summary>أقدر أأجل أو ألغي؟</summary>
-        <div class="a">قول قبل الميعاد بـ 24 ساعة على الأقل على واتساب، ونحدد ميعاد تاني. التأجيل في نفس اليوم بيصعب الموضوع لأن الميعاد بيتحجز لغيره.</div>
+        <summary>الحجز بيتأكد امتى؟</summary>
+        <div class="a">بعد ما يوصل التحويل وسكرين شوت على واتساب، بيتفق معاك على الميعاد في نفس المحادثة. لو الميعاد مش مناسب، قوله وهنحدد ميعاد تاني — أي تفاصيل عن التأجيل أو الاسترجاع اسأله قبل ما تحوّل.</div>
       </details>
       <details>
         <summary>الأسعار قابلة للتغيير؟</summary>
-        <div class="a">الأسعار المكتوبة هي المعتمدة حالياً. أي عرض أو خصم بيتقالك في المحادثة قبل الدفع، ومفيش أي مبلغ زيادة على اللي مكتوب هنا.</div>
+        <div class="a">الأسعار المكتوبة هنا هي المعتمدة حالياً، ومحدش هيطلب منك مبلغ زيادة على اللي مكتوب. أي عرض أو خصم بيتقالك في المحادثة قبل الدفع.</div>
       </details>
     </div>
   </div>
@@ -706,11 +795,11 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
   <div class="wrap">
     <div class="final reveal">
       <h2>جاهز تبدأ؟</h2>
-      <p>اختار باقة، حوّل، وابعت سكرين شوت — والباقي عليّ.</p>
+      <p>اختار باقة، حوّل، وابعت سكرين شوت — والباقي عليه.</p>
       <div class="hero-actions">
         <a class="btn" href="#booking">احجز حصتك دلوقتي</a>
         <a class="btn ghost" data-wa-question href="#" target="_blank" rel="noopener">
-          <svg class="icon"><use href="#i-wa"/></svg> عندك سؤال؟ كلّمني
+          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> عندك سؤال؟ كلّمه
         </a>
       </div>
     </div>
@@ -725,29 +814,38 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
       <a data-wa-question href="#" target="_blank" rel="noopener">واتساب: <span class="num" dir="ltr">0122 329 1624</span></a>
       <a href="#packages">الباقات</a>
       <a href="#booking">الحجز</a>
+      <a href="IDEAS.md">أفكار التطوير</a>
     </div>
   </div>
 </footer>
 
 <div class="mbar" id="mbar">
-  <a class="btn" href="#booking">احجز حصتك</a>
-  <a class="btn ghost" data-wa-question href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg> واتساب</a>
+  <div class="sticky-info" id="stickyInfo" hidden><span id="stickyName">—</span> <b id="stickyPrice">0</b></div>
+  <a class="btn" href="#booking" id="mbarCta">احجز حصتك</a>
+  <a class="btn ghost" data-wa-question href="#" target="_blank" rel="noopener" aria-label="واتساب"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg></a>
 </div>
-<div class="toast" id="toast">تم النسخ</div>
+<button class="totop" id="toTop" type="button" aria-label="ارجع لفوق"><svg class="icon" aria-hidden="true"><use href="#i-up2"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite">تم النسخ</div>
 <script>
 /* ============================================================
    كل حاجة المهندس محتاج يغيّرها موجودة هنا في CONFIG وبس
    ============================================================ */
 const CONFIG = {
-  whatsapp: "201223291624",          // رقم الواتساب بصيغة دولية (بدون +)
-  phoneDisplay: "0122 329 1624",
+  whatsapp: "201223291624",            // رقم الواتساب بصيغة دولية (بدون +)
+  payName: "محمد إبراهيم",
   pay: {
-    instapay: "01223291624",         // رقم إنستاباي
-    wallet: "01223291624"            // رقم محفظة الكاش
+    instapay: "01223291624",           // رقم إنستاباي
+    wallet: "01223291624"              // رقم محفظة الكاش
+  },
+  // صفوف كل مسار
+  grades: {
+    secondary: ["أولى ثانوي", "ثانية ثانوي", "ثالثة ثانوي"],
+    general: ["رابعة ابتدائي", "خامسة ابتدائي", "سادسة ابتدائي", "أولى إعدادي", "ثانية إعدادي", "ثالثة إعدادي", "جامعة"]
   },
   packages: [
     {
       id: "kerio-online",
+      track: "secondary",
       name: "حصة مراجعة أونلاين — منصة كيريو",
       hours: "4 ساعات",
       mode: "أونلاين",
@@ -758,6 +856,7 @@ const CONFIG = {
     },
     {
       id: "bundle-3",
+      track: "secondary",
       name: "باقة 3 حصص أونلاين",
       hours: "12 ساعة",
       mode: "أونلاين",
@@ -769,65 +868,107 @@ const CONFIG = {
     },
     {
       id: "chapters-1-8",
+      track: "secondary",
       name: "مراجعة الفصول 1–8",
       hours: "4 ساعات",
       mode: "أونلاين",
       price: 200,
-      desc: "اليوم الأول من المنهج: الثمان فصول الأولى مراجعة كاملة.",
+      desc: "النص الأول من منهج كيريو: الثمان فصول الأولى مراجعة كاملة.",
       foot: "من أول المنهج"
     },
     {
       id: "onsite",
+      track: "secondary",
       name: "حصة حضورية — سنتر سوبر ستار",
       hours: "4 ساعات",
       mode: "حضوري · سموحة",
       price: 250,
-      desc: "نفس المحتوى في سنتر سوبر ستار، شارع النصر — سموحة، الإسكندرية.",
+      desc: "نفس محتوى الثانوي في سنتر سوبر ستار، شارع النصر — سموحة، الإسكندرية.",
       foot: "شامل رسوم السنتر"
+    },
+    {
+      id: "general",
+      track: "general",
+      name: "مسار عام — تأسيس برمجة و ICT",
+      hours: "4 ساعات",
+      mode: "أونلاين",
+      price: 150,
+      badge: "مش منصة كيريو",
+      wide: true,
+      desc: "محتوى تاني خالص: أساسيات البرمجة والـICT من المستوى اللي انت واقف عنده — مش منهج كيريو.",
+      foot: "حسب مستواك",
+      tags: ["رابعة ابتدائي", "إعدادي", "جامعة"]
     }
   ]
 };
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-const state = { pkgId: CONFIG.packages[0].id, shot: null };
+const DRAFT_KEY = "mi-booking-draft-v1";
+const state = { pkgId: CONFIG.packages[0].id, shot: null, who: "self", method: "instapay", ref: makeRef() };
 
-/* ---------- render packages ---------- */
+function makeRef() {
+  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s = "";
+  for (let i = 0; i < 4; i++) s += abc[Math.floor(Math.random() * abc.length)];
+  return "MI-" + s;
+}
+
+/* ---------- packages ---------- */
 function renderPackages() {
   const grid = $("#pkgGrid");
   grid.innerHTML = CONFIG.packages.map(p => `
-    <button class="pkg" type="button" role="radio" aria-checked="false"
-            aria-pressed="${p.id === state.pkgId}" data-id="${p.id}">
-      ${p.badge ? `<span class="badge${p.was ? "" : ""}">${p.badge}</span>` : ""}
-      <span class="pkg-top">
+    <button class="pkg${p.wide ? " wide" : ""}" type="button" role="radio" aria-checked="${p.id === state.pkgId}" data-id="${p.id}">
+      ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+      ${p.wide ? `<span class="tick"><svg class="icon" style="width:14px;height:14px" aria-hidden="true"><use href="#i-check"/></svg></span>
+      <span class="wide-in">
+        <span class="wide-main">
+          <h3>${p.name}</h3>
+          <span class="desc">${p.desc}</span>
+          ${p.tags ? `<span class="tagset">${p.tags.map(t => `<i>${t}</i>`).join("")}</span>` : ""}
+        </span>
+        <span class="wide-side">
+          <span class="price"><span class="amt num">${p.price}</span><span class="cur">جنيه</span></span>
+          <span class="foot"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>${p.hours} · ${p.foot}</span>
+        </span>
+      </span>` : `<span class="pkg-top">
         <h3>${p.name}</h3>
-        <span class="tick"><svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg></span>
+        <span class="tick"><svg class="icon" style="width:14px;height:14px" aria-hidden="true"><use href="#i-check"/></svg></span>
       </span>
       <span class="desc">${p.desc}</span>
       <span class="price">
         <span class="amt num">${p.price}</span><span class="cur">جنيه</span>
         ${p.was ? `<span class="was num">${p.was}</span>` : ""}
       </span>
-      <span class="foot"><svg class="icon"><use href="#i-clock"/></svg>${p.hours} · ${p.foot}</span>
+      <span class="foot"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>${p.hours} · ${p.foot}</span>`}
     </button>`).join("");
 
-  $$(".pkg", grid).forEach(el => {
-    el.addEventListener("click", () => selectPackage(el.dataset.id));
-  });
-}
-
-function selectPackage(id) {
-  state.pkgId = id;
-  $$(".pkg").forEach(el => {
-    const on = el.dataset.id === id;
-    el.setAttribute("aria-pressed", String(on));
-    el.setAttribute("aria-checked", String(on));
-  });
-  updateSummary();
+  $$(".pkg", grid).forEach(el => el.addEventListener("click", () => selectPackage(el.dataset.id)));
 }
 
 function currentPkg() {
   return CONFIG.packages.find(p => p.id === state.pkgId) || null;
+}
+
+function selectPackage(id) {
+  state.pkgId = id;
+  $$(".pkg").forEach(el => el.setAttribute("aria-checked", String(el.dataset.id === id)));
+  buildGradeOptions();
+  updateSummary();
+  saveDraft();
+}
+
+function buildGradeOptions() {
+  const p = currentPkg();
+  const sel = $("#inGrade");
+  const prev = sel.value;
+  const list = CONFIG.grades[p.track] || [];
+  sel.innerHTML = `<option value="">اختار الصف</option>` + list.map(g => `<option>${g}</option>`).join("");
+  if (list.includes(prev)) sel.value = prev;
+  $("#gradeHint").innerHTML = p.track === "secondary"
+    ? "منصة كيريو <b>للثانوي بس</b> — أولى وتانية وتالتة ثانوي."
+    : "المسار العام <b>مش منصة كيريو</b> — تأسيس برمجة و ICT من مستواك.";
+  updateSendState();
 }
 
 function updateSummary() {
@@ -838,12 +979,18 @@ function updateSummary() {
   $("#sumPrice").textContent = p ? p.price : "0";
   $("#payAmount").textContent = p ? p.price : "0";
   $("#payAmount2").textContent = p ? p.price : "0";
+  $("#refCode").textContent = state.ref;
+  $("#refBox").hidden = false;
+  $("#stickyName").textContent = p ? p.name : "";
+  $("#stickyPrice").textContent = p ? p.price + " ج" : "";
+  $("#stickyInfo").hidden = !p;
   updateSendState();
 }
 
-/* ---------- copy buttons ---------- */
+/* ---------- copy ---------- */
 function flash(el) {
   const label = el.querySelector("span");
+  if (!label) return;
   const old = label.textContent;
   el.classList.add("done");
   label.textContent = "تم النسخ";
@@ -853,33 +1000,40 @@ function flash(el) {
 
 async function copyText(text) {
   try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
   } catch (e) {}
   try {
     const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
     const ok = document.execCommand("copy");
     document.body.removeChild(ta);
     return ok;
   } catch (e) { return false; }
 }
 
-$$(".copy").forEach(btn => {
-  btn.addEventListener("click", async () => {
-    const key = btn.dataset.copy;
-    const value = key === "instapay" ? CONFIG.pay.instapay : CONFIG.pay.wallet;
-    const ok = await copyText(value);
-    if (ok) { flash(btn); showToast("تم نسخ الرقم: " + value); }
-    else { showToast("مقدرتش أنسخ — انسخ الرقم بإيدك: " + value); }
-  });
+$$(".copy").forEach(btn => btn.addEventListener("click", async () => {
+  const key = btn.dataset.copy;
+  const value = key === "instapay" ? CONFIG.pay.instapay : CONFIG.pay.wallet;
+  const ok = await copyText(value);
+  if (ok) { flash(btn); showToast("تم نسخ الرقم: " + value); }
+  else showToast("مقدرتش أنسخ — انسخ الرقم بإيدك: " + value);
+}));
+
+$("#copyAll").addEventListener("click", async () => {
+  const p = currentPkg();
+  const txt = [
+    "بيانات التحويل",
+    "الباقة: " + p.name + " (" + p.hours + ")",
+    "المبلغ: " + p.price + " جنيه",
+    "إنستاباي: " + CONFIG.pay.instapay,
+    "محفظة الكاش: " + CONFIG.pay.wallet,
+    "باسم: " + CONFIG.payName,
+    "كود الحجز: " + state.ref
+  ].join("\n");
+  const ok = await copyText(txt);
+  showToast(ok ? "تم نسخ بيانات التحويل" : "مقدرتش أنسخ — خد الأرقام من الصفحة");
 });
 
 let toastT;
@@ -888,18 +1042,18 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(toastT);
-  toastT = setTimeout(() => t.classList.remove("show"), 2200);
+  toastT = setTimeout(() => t.classList.remove("show"), 2400);
 }
 
 /* ---------- screenshot ---------- */
 const drop = $("#drop"), input = $("#inShot");
-
-drop.addEventListener("click", e => { /* label triggers input */ });
+const MAX_BYTES = 8 * 1024 * 1024;
 
 input.addEventListener("change", () => {
   const f = input.files && input.files[0];
   if (!f) return;
-  if (!f.type.startsWith("image/")) { showToast("اختار صورة من الموبايل"); return; }
+  if (!f.type.startsWith("image/")) { showToast("الملف ده مش صورة — اختار سكرين شوت PNG أو JPG"); input.value = ""; return; }
+  if (f.size > MAX_BYTES) { showToast("الصورة كبيرة (أكتر من 8 ميجا) — اختار صورة أصغر"); input.value = ""; return; }
   const reader = new FileReader();
   reader.onload = ev => {
     state.shot = { name: f.name, size: f.size };
@@ -910,61 +1064,78 @@ input.addEventListener("change", () => {
     drop.querySelector(".t").textContent = "تم اختيار الصورة — اضغط لتغييرها";
     updateSendState();
   };
+  reader.onerror = () => showToast("مقدرتش أقرأ الصورة — جرّب صورة تانية");
   reader.readAsDataURL(f);
 });
 
 $("#removeShot").addEventListener("click", () => {
-  state.shot = null;
-  input.value = "";
+  state.shot = null; input.value = "";
   $("#preview").classList.remove("on");
   $("#previewImg").removeAttribute("src");
   drop.querySelector(".t").textContent = "اضغط واختار صورة التحويل";
   updateSendState();
 });
 
-["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => {
-  e.preventDefault(); drop.classList.add("over");
-}));
-["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => {
-  e.preventDefault(); drop.classList.remove("over");
-}));
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
 drop.addEventListener("drop", e => {
   const f = e.dataTransfer.files && e.dataTransfer.files[0];
   if (f) { input.files = e.dataTransfer.files; input.dispatchEvent(new Event("change")); }
 });
 
-/* ---------- validation ---------- */
-const nameEl = $("#inName"), phoneEl = $("#inPhone"), gradeEl = $("#inGrade");
-const egyptPhone = /^(?:\+?20|0)?1[0125]\d{8}$/;
+/* ---------- who is booking ---------- */
+$("#whoSelf").addEventListener("click", () => setWho("self"));
+$("#whoKid").addEventListener("click", () => setWho("kid"));
+function setWho(who) {
+  state.who = who;
+  $("#whoSelf").setAttribute("aria-pressed", String(who === "self"));
+  $("#whoKid").setAttribute("aria-pressed", String(who === "kid"));
+  $("#nameLabel").innerHTML = (who === "kid" ? "اسم الطالب / الطالبة" : "الاسم") + ' <span class="req">*</span>';
+  $("#phoneLabel").innerHTML = (who === "kid" ? "رقم واتساب ولي الأمر" : "رقم الواتساب") + ' <span class="req">*</span>';
+  $("#inName").placeholder = who === "kid" ? "اكتب اسم ابنك أو بنتك" : "اكتب اسمك بالكامل";
+  saveDraft();
+}
 
-function cleanPhone(v) { return (v || "").replace(/[\s\-()]/g, ""); }
+/* ---------- payment method ---------- */
+$$('input[name="method"]').forEach(r => r.addEventListener("change", () => {
+  state.method = r.value;
+  $$(".methods label").forEach(l => l.classList.toggle("on", l.querySelector("input").checked));
+  const insta = state.method === "instapay";
+  $("#rowInsta").style.opacity = insta ? "1" : ".55";
+  $("#rowWallet").style.opacity = insta ? ".55" : "1";
+  saveDraft();
+}));
+
+/* ---------- validation ---------- */
+const nameEl = $("#inName"), phoneEl = $("#inPhone"), gradeEl = $("#inGrade"), notesEl = $("#inNotes");
+const egyptPhone = /^(?:\+?20|0)?1[0125]\d{8}$/;
+const cleanPhone = v => (v || "").replace(/[\s\-()]/g, "");
+let touched = { name: false, phone: false, grade: false };
 
 function fieldState() {
+  const p = currentPkg();
   const name = nameEl.value.trim();
   const phone = cleanPhone(phoneEl.value);
-  const grade = gradeEl.value;
+  const list = p ? CONFIG.grades[p.track] : [];
   return {
+    pkg: !!p,
     name: name.length >= 3,
     phone: egyptPhone.test(phone),
-    grade: !!grade,
-    shot: !!state.shot,
-    pkg: !!currentPkg()
+    grade: !!gradeEl.value && list.includes(gradeEl.value),
+    shot: !!state.shot
   };
 }
 
-function markField(wrap, ok, touched) {
-  if (!touched) return;
-  wrap.classList.toggle("invalid", !ok);
-}
-
-let touched = { name: false, phone: false, grade: false };
-
 function updateSendState() {
   const s = fieldState();
-  const ready = s.name && s.phone && s.grade && s.shot && s.pkg;
-  markField($("#fName"), s.name, touched.name);
-  markField($("#fPhone"), s.phone, touched.phone);
-  markField($("#fGrade"), s.grade, touched.grade);
+  const ready = s.pkg && s.name && s.phone && s.grade && s.shot;
+  const mark = (id, ok, t) => { if (t) $(id).classList.toggle("invalid", !ok); };
+  mark("#fName", s.name, touched.name);
+  mark("#fPhone", s.phone, touched.phone);
+  mark("#fGrade", s.grade, touched.grade);
+  $("#n1").classList.toggle("done", s.pkg);
+  $("#n2").classList.toggle("done", s.name && s.phone && s.grade);
+  $("#n4").classList.toggle("done", s.shot);
   $("#sendNote").textContent = ready
     ? "كل حاجة جاهزة — دوس الزرار وهتفتح واتساب برسالتك جاهزة، ابعت الصورة في نفس المحادثة."
     : !s.pkg ? "اختار باقة الأول."
@@ -975,38 +1146,42 @@ function updateSendState() {
   return ready;
 }
 
-nameEl.addEventListener("input", () => { touched.name = true; updateSendState(); });
-phoneEl.addEventListener("input", () => { touched.phone = true; updateSendState(); });
-gradeEl.addEventListener("change", () => { touched.grade = true; updateSendState(); });
+nameEl.addEventListener("input", () => { touched.name = true; updateSendState(); saveDraft(); });
+phoneEl.addEventListener("input", () => { touched.phone = true; updateSendState(); saveDraft(); });
+gradeEl.addEventListener("change", () => { touched.grade = true; updateSendState(); saveDraft(); });
+notesEl.addEventListener("input", saveDraft);
 
-/* ---------- whatsapp handoff ---------- */
+/* ---------- message + send ---------- */
 function buildMessage() {
   const p = currentPkg();
-  const name = nameEl.value.trim();
-  const phone = cleanPhone(phoneEl.value);
-  const grade = gradeEl.value;
-  return [
+  const lines = [
     "السلام عليكم بشمهندس محمد،",
     "عايز أحجز: " + p.name,
     "المدة: " + p.hours + " — " + p.mode,
     "المبلغ: " + p.price + " جنيه",
-    "الاسم: " + name,
-    "رقم الواتساب: " + phone,
-    "الصف الدراسي: " + grade,
-    "هبعت لحضرتك سكرين شوت التحويل في الرسالة اللي بعدها"
-  ].join("\n");
+    "كود الحجز: " + state.ref,
+    "طريقة التحويل: " + (state.method === "instapay" ? "إنستاباي" : "محفظة كاش"),
+    "الاسم: " + nameEl.value.trim(),
+    "رقم الواتساب: " + cleanPhone(phoneEl.value),
+    "الصف الدراسي: " + gradeEl.value
+  ];
+  if (state.who === "kid") lines.push("الحجز لابني / بنتي");
+  const notes = notesEl.value.trim();
+  if (notes) lines.push("ملاحظات: " + notes);
+  lines.push("هبعت لحضرتك سكرين شوت التحويل في الرسالة اللي بعدها");
+  return lines.join("\n");
 }
 
 $("#sendBtn").addEventListener("click", () => {
   const s = fieldState();
-  if (!(s.name && s.phone && s.grade && s.shot && s.pkg)) {
+  if (!(s.pkg && s.name && s.phone && s.grade && s.shot)) {
     touched = { name: true, phone: true, grade: true };
     updateSendState();
     const firstBad = $("#fName").classList.contains("invalid") ? $("#fName")
       : $("#fPhone").classList.contains("invalid") ? $("#fPhone")
       : $("#fGrade").classList.contains("invalid") ? $("#fGrade") : null;
     if (firstBad) { firstBad.scrollIntoView({ behavior: "smooth", block: "center" }); firstBad.querySelector("input,select").focus({ preventScroll: true }); }
-    else if (!s.shot) { drop.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    else if (!s.shot) drop.scrollIntoView({ behavior: "smooth", block: "center" });
     showToast("لسه فيه بيانات ناقصة");
     return;
   }
@@ -1015,21 +1190,66 @@ $("#sendBtn").addEventListener("click", () => {
   showToast("فتحنا واتساب — ابعت الصورة في نفس المحادثة");
 });
 
-/* ---------- whatsapp question links ---------- */
+/* ---------- draft (local only) ---------- */
+function saveDraft() {
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      pkgId: state.pkgId, name: nameEl.value, phone: phoneEl.value,
+      grade: gradeEl.value, notes: notesEl.value, who: state.who, method: state.method, ref: state.ref
+    }));
+  } catch (e) {}
+}
+function loadDraft() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (e) {}
+  if (!d) return false;
+  if (CONFIG.packages.some(p => p.id === d.pkgId)) state.pkgId = d.pkgId;
+  if (d.ref) state.ref = d.ref;
+  selectPackage(state.pkgId);
+  nameEl.value = d.name || ""; phoneEl.value = d.phone || ""; notesEl.value = d.notes || "";
+  if (d.grade) { gradeEl.value = d.grade; touched.grade = true; }
+  if (d.who) setWho(d.who);
+  if (d.method) { const r = $(`input[name="method"][value="${d.method}"]`); if (r) { r.checked = true; r.dispatchEvent(new Event("change")); } }
+  const hasSomething = !!(d.name || d.phone || d.grade);
+  $("#draftNote").hidden = !hasSomething;
+  return hasSomething;
+}
+$("#clearDraft").addEventListener("click", () => {
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  nameEl.value = ""; phoneEl.value = ""; notesEl.value = ""; gradeEl.value = "";
+  touched = { name: false, phone: false, grade: false };
+  $("#draftNote").hidden = true;
+  updateSendState();
+  showToast("اتمسحت البيانات من جهازك");
+});
+
+/* ---------- print / share ---------- */
+$("#printBtn").addEventListener("click", () => {
+  showToast("اختار «حفظ كـ PDF» في نافذة الطباعة");
+  setTimeout(() => window.print(), 400);
+});
+$("#shareBtn").addEventListener("click", async () => {
+  const data = { title: "حصص محمد إبراهيم — ICT وبرمجة", text: "موقع حجز حصص ICT وبرمجة مع المهندس محمد إبراهيم", url: location.href.split("?")[0] };
+  if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  const ok = await copyText(data.url);
+  showToast(ok ? "تم نسخ لينك الصفحة" : "اللينك: " + data.url);
+});
+
+/* ---------- chrome ---------- */
 const questionUrl = "https://wa.me/" + CONFIG.whatsapp + "?text=" +
   encodeURIComponent("السلام عليكم بشمهندس محمد، عندي سؤال عن حصص ICT والبرمجة.");
 $$("[data-wa-question]").forEach(a => { a.href = questionUrl; });
 
-/* ---------- chrome: header, reveal, bar ---------- */
-const head = $(".site-head");
-const mbar = $("#mbar");
+const head = $(".site-head"), mbar = $("#mbar"), toTop = $("#toTop");
 const onScroll = () => {
   const y = window.scrollY || 0;
   head.classList.toggle("is-stuck", y > 8);
   mbar.classList.toggle("show", y > 520);
+  toTop.classList.toggle("show", y > 1200);
 };
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
 const io = new IntersectionObserver(entries => {
   entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
@@ -1041,7 +1261,33 @@ $("#year").textContent = new Date().getFullYear();
 /* ---------- boot ---------- */
 renderPackages();
 selectPackage(state.pkgId);
+loadDraft();
 updateSendState();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "name": "محمد إبراهيم",
+      "alternateName": "Eng. Mohamed Ibrahem",
+      "jobTitle": "مدرس ICT وبرمجة",
+      "description": "مدرس ICT وبرمجة — مراجعة منصة كيريو للثانوي ومسار عام لتأسيس البرمجة.",
+      "telephone": "+201223291624",
+      "areaServed": "الإسكندرية، مصر",
+      "knowsAbout": ["ICT", "JavaScript", "HTML", "CSS", "Java", "منصة كيريو"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"منصة كيريو دي لمين؟","acceptedAnswer":{"@type":"Answer","text":"للثانوي بس — أولى وتانية وتالتة ثانوي، مش للابتدائي ولا الإعدادي."}},
+        {"@type":"Question","name":"بدفع إزاي؟","acceptedAnswer":{"@type":"Answer","text":"تحويل على إنستاباي أو محفظة الكاش على 01223291624، وبعدها سكرين شوت التحويل على واتساب لتأكيد الميعاد."}},
+        {"@type":"Question","name":"الحصة الأونلاين بتبقى إزاي؟","acceptedAnswer":{"@type":"Answer","text":"مكالمة فيديو مع شير للشاشة، وشرح على منصة كيريو وحل أسئلة، ولينك الحصة بيتبعت على واتساب قبل الميعاد."}}
+      ]
+    }
+  ]
+}
 </script>
 </body>
 </html>
