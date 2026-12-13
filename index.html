@@ -3,16 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محمد إبراهيم — حصص ICT وبرمجة | مراجعة منصة كيريو للثانوي</title>
-<meta name="description" content="حصص ICT وبرمجة مع المهندس محمد إبراهيم لمدارس اللغات: مراجعة منصة كيريو أونلاين للثانوي (4 ساعات — 200 جنيه)، وحصص سنتر في سموحة — ثانوي 75، إعدادي 65، ابتدائي 50 جنيه. احجز حصتك.">
+<title>محمد إبراهيم | مدرس ICT وبرمجة — مراجعة منصة كيريو للثانوي</title>
+<meta name="description" content="حصص ICT وبرمجة لمدارس اللغات مع المهندس محمد إبراهيم: مراجعة منصة كيريو أونلاين للثانوي (17 فصل)، وحصص حضوري للابتدائي والإعدادي والثانوي. احجز حصتك.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="محمد إبراهيم">
 <meta name="theme-color" content="#070E18">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232E8BFF'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='22' font-weight='700' fill='%23fff' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E">
-<meta property="og:title" content="محمد إبراهيم — حصص ICT وبرمجة">
-<meta property="og:description" content="مراجعة منصة كيريو أونلاين للثانوي، وحصص سنتر لمدارس اللغات — ثانوي وإعدادي وابتدائي. احجز حصتك.">
 <link rel="canonical" href="https://mi2584728-code.github.io/mohamed-ibrahem/">
-<meta property="og:url" content="https://mi2584728-code.github.io/mohamed-ibrahem/">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="محمد إبراهيم — حصص ICT وبرمجة">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://mi2584728-code.github.io/mohamed-ibrahem/">
+<meta property="og:title" content="محمد إبراهيم | مدرس ICT وبرمجة — مراجعة منصة كيريو للثانوي">
+<meta property="og:description" content="مراجعة منصة كيريو أونلاين للثانوي (17 فصل)، وحصص حضوري لمدارس اللغات — ابتدائي وإعدادي وثانوي. احجز حصتك.">
+<meta property="og:image" content="https://mi2584728-code.github.io/mohamed-ibrahem/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="محمد إبراهيم — مدرس ICT وبرمجة: افهم البرمجة مش تحفظها">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="محمد إبراهيم | مدرس ICT وبرمجة">
+<meta name="twitter:description" content="مراجعة منصة كيريو أونلاين للثانوي، وحصص حضوري لمدارس اللغات — ابتدائي وإعدادي وثانوي.">
+<meta name="twitter:image" content="https://mi2584728-code.github.io/mohamed-ibrahem/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -411,6 +423,23 @@ section{position:relative;z-index:1}
 .tagrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
 .tag{padding:7px 13px;border-radius:9px;border:1px solid var(--line-2);font-family:var(--mono);font-size:12.5px;color:#C9DAEA;background:rgba(255,255,255,.035)}
 
+/* ---------- curriculum + session flow ---------- */
+.cur-grid{display:grid;gap:14px;margin-top:34px}
+@media(min-width:760px){.cur-grid{grid-template-columns:repeat(3,1fr)}}
+.cur-card{padding:20px 20px 22px;border-radius:var(--r-lg);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.014))}
+.cur-card .lv{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:#8FC2FF;padding:3px 9px;border-radius:999px;background:rgba(46,139,255,.14);border:1px solid rgba(46,139,255,.24)}
+.cur-card h3{margin-top:10px;font-size:17.5px;color:#fff}
+.cur-card p{margin-top:9px;font-size:13.5px;color:#9DB1C6;line-height:1.8}
+.cur-card ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.cur-card li{display:flex;gap:8px;font-size:13px;color:#C4D4E4;line-height:1.65}
+.cur-card li .icon{width:15px;height:15px;color:var(--ok);flex:none;margin-top:3px}
+.flow{display:grid;gap:12px;margin-top:34px}
+@media(min-width:760px){.flow{grid-template-columns:repeat(4,1fr)}}
+.flow div{padding:16px 18px;border-radius:var(--r-md);border:1px solid var(--line);background:rgba(255,255,255,.028)}
+.flow b{display:flex;align-items:center;gap:8px;font-size:14.5px;color:#fff}
+.flow b i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(46,139,255,.18);color:#8FC2FF;font-style:normal;font-family:var(--mono);font-size:11.5px;font-weight:700;flex:none}
+.flow p{margin-top:7px;font-size:13px;color:#9DB1C6;line-height:1.75}
+
 /* faq */
 .faq{margin-top:34px;display:grid;gap:10px;max-width:840px}
 .faq details{
@@ -569,6 +598,8 @@ footer{position:relative;z-index:1;margin-top:70px;border-top:1px solid var(--li
   </div>
   <a href="#packages">الباقات والأسعار</a>
   <a href="#booking">الحجز والدفع</a>
+  <a href="#curriculum">المنهج</a>
+  <a href="#how">جوه الحصة</a>
   <a href="#about">عن المهندس</a>
   <a href="#faq">أسئلة متكررة</a>
   <a href="check.html">تحقق من حجزك</a>
@@ -646,7 +677,7 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">الحجز</span>
-      <h2>خطوتين وتبقى محجوز</h2>
+      <h2>4 خطوات وتبقى محجوز</h2>
       <p>اختار الباقة فوق، اكتب بياناتك، حوّل المبلغ، وابعت سكرين شوت التحويل على واتساب.</p>
     </div>
 
@@ -803,13 +834,14 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
           <div class="aftersend" id="afterSend">
             اتبعت الحجز بكود <b class="num" id="afterRef" dir="ltr">—</b>. لو لسه محوّلتش، حوّل بنفس الكود.
             الحالة بتتأكد في واتساب — <a href="check.html">تحقق من حجزك</a> أو <a id="newBooking">ابدأ طلب جديد</a>.
+            <br><a id="afterWa" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-weight:600;color:#8FC2FF;text-decoration:underline">واتساب مفتحش؟ دوس هنا تفتح الرسالة تاني</a>
           </div>
 
           <button class="btn block" id="sendBtn" style="margin-top:16px" aria-describedby="sendNote">
             ابعت الحجز على واتساب
             <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
           </button>
-          <p class="send-note" id="sendNote">لازم تختار باقة وتكتب اسمك ورقمك وصفك، وتختار صورة التحويل الأول.</p>
+          <p class="send-note" id="sendNote">لازم تختار باقة، وتكتب اسمك ورقمك وصفّك الدراسي، وتختار صورة التحويل الأول.</p>
           <div class="dual-row">
             <button class="btn ghost sm" type="button" id="printBtn">
               <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg> احفظ ملخص الحجز PDF
@@ -824,6 +856,69 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
     </div>
   </div>
 </section>
+<section class="sec" id="curriculum">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">المنهج</span>
+      <h2>اللي بنشرحه بالظبط</h2>
+      <p>كل مرحلة ليها محتواها: الثانوي شغله على منصة كيريو فصل ورا فصل، والابتدائي والإعدادي تأسيس من مستوى الصف.</p>
+    </div>
+    <div class="cur-grid">
+      <div class="cur-card reveal">
+        <span class="lv">ثانوي</span>
+        <h3>منصة كيريو — 17 فصل</h3>
+        <p>أولى وتانية وتالتة ثانوي. بنمشي على فصول المنصة بالترتيب، أو نركز على الفصول اللي محتاجها.</p>
+        <ul>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>شرح الكود على المنصة خطوة بخطوة</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>حل أسئلة المنصة والامتحانات</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>ملف مذاكرة ترجع له بعد الحصة</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>4 ساعات كاملة في الحصة</span></li>
+        </ul>
+      </div>
+      <div class="cur-card reveal">
+        <span class="lv">إعدادي</span>
+        <h3>ICT وتأسيس برمجة</h3>
+        <p>أولى وتانية وتالتة إعدادي في مدارس اللغات. المحتوى ICT، ومعاه تأسيس برمجة من أول مستوى.</p>
+        <ul>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>تأسيس برمجة من مستوى صفك</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>محتوى ICT المدرسي</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>مسار لغات أو عربي</span></li>
+        </ul>
+      </div>
+      <div class="cur-card reveal">
+        <span class="lv">ابتدائي</span>
+        <h3>أساسيات الكمبيوتر والبرمجة</h3>
+        <p>رابعة وخامسة وسادسة ابتدائي في مدارس اللغات — أساسيات الكمبيوتر والبرمجة بشكل مبسط على مستوى الصف.</p>
+        <ul>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>أساسيات الكمبيوتر بشكل مبسط</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>تأسيس من مستوى صفك</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>حصة سنتر حضوري</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">جوه الحصة</span>
+      <h2>الحصة بتمشي إزاي</h2>
+      <p>4 ساعات، وكل جزء ليه شغل واضح: شرح، كود، أسئلة، وملف ترجع له بعد الحصة.</p>
+    </div>
+    <div class="flow">
+      <div><b><i>1</i> بنشرح الفكرة</b><p>من الأول، بمثال بسيط قبل أي كود.</p></div>
+      <div><b><i>2</i> الكود خطوة بخطوة</b><p>كل سطر وليه موجود، وبنمشي على الكود بالترتيب.</p></div>
+      <div><b><i>3</i> بنحل أسئلة المنصة</b><p>أسئلة كيريو والامتحانات، سوا في الحصة.</p></div>
+      <div><b><i>4</i> ملف مذاكرة</b><p>معاك ملف مذاكرة تقدر ترجع له بعد الحصة.</p></div>
+    </div>
+    <div class="policy">
+      <b>الحصة الأونلاين:</b> مكالمة فيديو (زووم أو جوجل ميت) مع شير للشاشة — محتاج نت كويس وموبايل أو لابتوب، ولينك الحصة بيتبعت على واتساب قبل الميعاد.
+      <br><b>حصة السنتر:</b> نفس المحتوى حضوري، والحجز بيتأكد على واتساب بعد التحويل زي الأونلاين بالظبط.
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="about">
   <div class="wrap about-grid">
     <div class="about-card reveal">
@@ -1366,7 +1461,11 @@ $("#sendBtn").addEventListener("click", () => {
   const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(buildMessage());
   const btn = $("#sendBtn");
   btn.disabled = true;
-  window.open(url, "_blank", "noopener");
+  const afterWa = $("#afterWa");
+  if (afterWa) afterWa.href = url;
+  let win = null;
+  try { win = window.open(url, "_blank", "noopener"); } catch (e) { win = null; }
+  if (!win) { try { window.location.href = url; } catch (e) {} }
   log.push(now); writeStore(SENDLOG_KEY, log);
   books.push({
     code: state.ref, ts: now, name: nameEl.value.trim(), phone: phone,
@@ -1483,8 +1582,16 @@ updateSendState();
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "name": "محمد إبراهيم — حصص ICT وبرمجة",
+      "url": "https://mi2584728-code.github.io/mohamed-ibrahem/",
+      "inLanguage": "ar"
+    },
+    {
       "@type": "Person",
       "name": "محمد إبراهيم",
+      "url": "https://mi2584728-code.github.io/mohamed-ibrahem/",
+      "image": "https://mi2584728-code.github.io/mohamed-ibrahem/og-image.png",
       "alternateName": "Eng. Mohamed Ibrahem",
       "jobTitle": "مدرس ICT وبرمجة",
       "description": "مدرس ICT وبرمجة لمدارس اللغات — مراجعة منصة كيريو أونلاين للثانوي، وحصص سنتر للابتدائي والإعدادي والثانوي.",
