@@ -327,6 +327,23 @@ section{position:relative;z-index:1}
 .drop.invalid{border-color:#FF8E7A;background:rgba(255,142,122,.07)}
 .shot-err{display:none;margin-top:8px;font-size:12.5px;color:#FF8E7A}
 .shot-err.show{display:block}
+.pay-exact{margin:10px 0 0;font-size:13.5px;color:#B9CBDD;line-height:1.9}
+.pay-exact b{color:#FFB570}
+.codebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border:1px dashed rgba(46,139,255,.45);border-radius:14px;background:rgba(46,139,255,.07)}
+.codebox .k{font-size:12.5px;color:#93A7BC}
+.codebox .v{font-family:var(--mono);font-size:17px;font-weight:700;color:#fff;letter-spacing:.06em;direction:ltr}
+.codebox button{margin-inline-start:auto}
+.codebox-note{margin:8px 0 0;font-size:12.8px;color:#93A7BC;line-height:1.85}
+.checks{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+.checks b{font-size:13.5px;color:#DCE8F5}
+.checks ul{margin:8px 0 0;padding-inline-start:18px;font-size:13px;color:#B9CBDD;line-height:2}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13px;color:#CFE0EF;line-height:1.8;cursor:pointer}
+.chk input{margin-top:3px;width:18px;height:18px;flex:0 0 auto;accent-color:#2E8BFF}
+.warnbox{margin-top:16px;padding:14px 16px;border:1px solid rgba(255,155,69,.45);border-radius:14px;background:rgba(255,155,69,.08);font-size:13px;line-height:1.95;color:#FFD9B5}
+.warnbox b{color:#FFC38A}
+.aftersend{margin-top:14px;padding:14px 16px;border:1px solid rgba(61,214,140,.4);border-radius:14px;background:rgba(61,214,140,.08);font-size:13px;line-height:1.9;color:#C9F3DD;display:none}
+.aftersend.show{display:block}
+.aftersend a{color:#9BE8BF;text-decoration:underline;cursor:pointer}
 .preview{display:none;margin-top:12px;border-radius:var(--r-md);border:1px solid var(--line-2);overflow:hidden;background:rgba(0,0,0,.35)}
 .preview.on{display:block}
 .preview img{width:100%;max-height:260px;object-fit:contain;background:#060B12}
@@ -498,6 +515,7 @@ footer{position:relative;z-index:1;margin-top:70px;border-top:1px solid var(--li
       <a href="#booking">الحجز</a>
       <a href="#about">عن المهندس</a>
       <a href="#faq">أسئلة</a>
+      <a href="check.html">تحقق من حجزك</a>
     </nav>
     <div class="head-cta">
       <a class="btn sm ghost" data-wa-question href="#" target="_blank" rel="noopener">
@@ -566,7 +584,7 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
     <div class="trust">
       <div><b><i>1</i> سعر واحد مكتوب</b><p>المبلغ اللي شايفه هو اللي هتحوّله بالظبط — مفيش رسوم بتتضاف في الآخر ولا مبالغ مخفية.</p></div>
       <div><b><i>2</i> الدفع على رقمه الشخصي</b><p>إنستاباي أو محفظة كاش على <span class="num" dir="ltr">01223291624</span> — نفس الرقم اللي مكتوب على الصفحة، ومفيش أي وسيط.</p></div>
-      <div><b><i>3</i> التأكيد في واتساب</b><p>تبعت سكرين شوت التحويل، ويتفق معاك على الميعاد في نفس المحادثة. أي سؤال عن التأجيل أو الاسترجاع اسأله قبل ما تحوّل.</p></div>
+      <div><b><i>3</i> التأكيد في واتساب</b><p>تبعت سكرين شوت التحويل بالكود اللي على الصفحة، ويتفق معاك على الميعاد في نفس المحادثة. الحجز مش مؤكد غير لما يرد عليك — مفيش تأكيد آلي.</p></div>
     </div>
   </div>
 </section>
@@ -586,11 +604,14 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
             <div class="summary-row"><span>الباقة</span><b id="sumName">—</b></div>
             <div class="summary-row"><span>المدة</span><b id="sumHours">—</b></div>
             <div class="summary-row"><span>طريقة الحضور</span><b id="sumMode">—</b></div>
+            <div class="summary-row"><span>كود الحجز</span><b class="num" id="sumRef" dir="ltr">—</b></div>
+            <div class="summary-row"><span>المستلم</span><b>محمد إبراهيم</b></div>
             <div class="summary-total"><span>المبلغ المطلوب</span><span class="v"><span id="sumPrice">0</span> ج</span></div>
+            <div class="summary-row" style="padding-top:8px"><span>بالمليم</span><b class="num" id="sumExact" dir="ltr">0.00</b></div>
           </div>
           <div class="ref" id="refBox" hidden>
             <svg class="icon" style="color:#8FC2FF" aria-hidden="true"><use href="#i-check"/></svg>
-            <span>كود الحجز بتاعك: <b id="refCode">—</b> — بيتبعت مع الرسالة عشان يبقى سهل يتابع حجزك.</span>
+            <span>كود الحجز بتاعك: <b class="num" id="refCode" dir="ltr">—</b> — اكتبه في خانة ملاحظات التحويل، وبيتبعت كمان مع رسالة الواتساب.</span>
           </div>
 
           <div class="step" style="margin-top:28px"><span class="n num" id="n2">2</span><h3>بياناتك</h3></div>
@@ -639,6 +660,16 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
           <div class="summary-total" style="margin-top:0;padding-top:0;border-top:0">
             <span>المبلغ المطلوب</span><span class="v"><span id="payAmount">0</span> ج</span>
           </div>
+          <p class="pay-exact">حوّل بالظبط <b><span class="num" id="payExact" dir="ltr">0.00</span> جنيه</b> — بالمليم زي ما هو مكتوب، مفيش زيادة ولا ناقص. المستلم: <b>محمد إبراهيم</b>.</p>
+
+          <div class="codebox">
+            <span class="k">كود الحجز</span>
+            <span class="v" id="refCode2">—</span>
+            <button class="copy" type="button" id="copyRef" aria-label="نسخ كود الحجز">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>نسخ</span>
+            </button>
+          </div>
+          <p class="codebox-note">اكتب الكود ده في خانة <b style="color:#DCE8F5">ملاحظات / وصف التحويل</b> في تطبيق البنك أو المحفظة. كده التحويل بيتطابق بكودك، مش بالاسم — ولو حصلت مشكلة يبقى سهل يترد لك في دقايق.</p>
 
           <div class="methods" role="radiogroup" aria-label="طريقة التحويل">
             <label class="on"><input type="radio" name="method" value="instapay" checked> إنستاباي (InstaPay)</label>
@@ -673,6 +704,15 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
           <p class="pay-hint">الرقم باسم <b style="color:#DCE8F5">محمد إبراهيم</b>. حوّل بالظبط <b style="color:#FFB570"><span id="payAmount2">0</span> جنيه</b>، وبعد التحويل خُد سكرين شوت فيه المبلغ والتاريخ.</p>
 
           <div class="step" style="margin-top:26px"><span class="n num" id="n4">4</span><h3>سكرين شوت التحويل</h3></div>
+          <div class="checks">
+            <b>قبل ما ترفع الصورة، اتأكد إن السكرين شوت فيه الأربع حاجات دول:</b>
+            <ul>
+              <li>المبلغ بالظبط (زي ما هو مكتوب فوق)</li>
+              <li>التاريخ والوقت</li>
+              <li>رقم العملية / المرجع</li>
+              <li>اسم اللي حوّل</li>
+            </ul>
+          </div>
           <label class="drop" id="drop" for="inShot">
             <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
             <div class="t">اضغط واختار صورة التحويل</div>
@@ -690,10 +730,25 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
             </div>
           </div>
 
+          <label class="chk" for="chkShot">
+            <input type="checkbox" id="chkShot">
+            <span>الصورة فيها الأربع حاجات: المبلغ، التاريخ والوقت، رقم العملية، واسم المُحوِّل.</span>
+          </label>
+
+          <div class="warnbox">
+            <b>الحجز مش مؤكد غير لما يرد عليك.</b> السكرين شوت ممكن يتزوّر، عشان كده التأكيد النهائي
+            بعد مطابقة التحويل في تطبيق البنك — مفيش تأكيد آلي ولا وعد بالحجز قبل الرد.
+          </div>
+
           <div class="honest">
             الموقع ده صفحة بسيطة من غير سيرفر — الصورة مش بتترفع على أي مكان.
             بتفضل على جهازك، ولما تدوس «ابعت الحجز» بتفتح واتساب المهندس برسالة فيها بياناتك،
             وانت بتبعت الصورة هناك في ضغطة واحدة.
+          </div>
+
+          <div class="aftersend" id="afterSend">
+            اتبعت الحجز بكود <b class="num" id="afterRef" dir="ltr">—</b>. لو لسه محوّلتش، حوّل بنفس الكود.
+            الحالة بتتأكد في واتساب — <a href="check.html">تحقق من حجزك</a> أو <a id="newBooking">ابدأ طلب جديد</a>.
           </div>
 
           <button class="btn block" id="sendBtn" style="margin-top:16px" aria-describedby="sendNote">
@@ -769,7 +824,7 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
       </details>
       <details>
         <summary>بدفع إزاي بالظبط؟</summary>
-        <div class="a">تحوّل مبلغ الباقة على إنستاباي أو محفظة الكاش على الرقم 01223291624، وبعدها تختار صورة التحويل من الموبايل وتدوس «ابعت الحجز على واتساب» — الرسالة بتوصل للمهندس ببياناتك، وبتبعت معاها الصورة في نفس المحادثة.</div>
+        <div class="a">تحوّل مبلغ الباقة بالظبط على إنستاباي أو محفظة الكاش على الرقم 01223291624، وتكتب كود الحجز (زي MI-XXXX) في خانة ملاحظات التحويل. بعدها تختار صورة التحويل من الموبايل وتدوس «ابعت الحجز على واتساب» — الرسالة بتوصل للمهندس ببياناتك وكودك، وبتبعت معاها الصورة في نفس المحادثة.</div>
       </details>
       <details>
         <summary>ليه بحوّل على رقم شخصي مش بوابة دفع؟</summary>
@@ -786,6 +841,22 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
       <details>
         <summary>الحجز بيتأكد امتى؟</summary>
         <div class="a">بعد ما يوصل التحويل وسكرين شوت على واتساب، بيتفق معاك على الميعاد في نفس المحادثة. لو الميعاد مش مناسب، قوله وهنحدد ميعاد تاني — أي تفاصيل عن التأجيل أو الاسترجاع اسأله قبل ما تحوّل.</div>
+      </details>
+      <details>
+        <summary>كود الحجز ده إيه لزمته؟</summary>
+        <div class="a">كل طلب بياخد كود قصير زي MI-XXXX. بتكتبه في خانة ملاحظات/وصف التحويل في تطبيق البنك أو المحفظة، وبيتبعت كمان مع رسالة الواتساب. كده التحويل بيتطابق بكودك مش بالاسم — ولو حصل أي التباس يبقى سهل يتعرف على تحويلك ويترد في دقايق.</div>
+      </details>
+      <details>
+        <summary>ليه بتطلب حاجات معينة في سكرين التحويل؟</summary>
+        <div class="a">عشان يبقى واضح إن التحويل حصل فعلًا: المبلغ بالظبط، التاريخ والوقت، رقم العملية أو المرجع، واسم اللي حوّل. صورة ناقصة واحدة من دول مش بتأكد الحجز.</div>
+      </details>
+      <details>
+        <summary>السكرين شوت كفاية لتأكيد الحجز؟</summary>
+        <div class="a">لأ، وده مقصود. سكرين التحويل ممكن يتزوّر، عشان كده التأكيد النهائي بعد مطابقة التحويل في تطبيق البنك. مفيش تأكيد آلي على الموقع، والحجز مش مؤكد غير لما يرد عليك في واتساب.</div>
+      </details>
+      <details>
+        <summary>أعرف حالة حجزي إزاي؟</summary>
+        <div class="a">افتح صفحة «تحقق من حجزك» من القائمة واكتب الكود — هتشوف بيانات الطلب اللي بعته والحالة المتسجلة على جهازك، وفي زرار واتساب للسؤال المباشر. الحالة النهائية بتتأكد في المحادثة بعد مطابقة التحويل.</div>
       </details>
       <details>
         <summary>الأسعار قابلة للتغيير؟</summary>
@@ -818,6 +889,7 @@ console.<span class="p">log</span>(understand(<span class="s">"loops"</span>));<
       <a data-wa-question href="#" target="_blank" rel="noopener">واتساب: <span class="num" dir="ltr">0122 329 1624</span></a>
       <a href="#packages">الباقات</a>
       <a href="#booking">الحجز</a>
+      <a href="check.html">تحقق من حجزك</a>
       <a href="IDEAS.md">أفكار التطوير</a>
     </div>
   </div>
@@ -970,7 +1042,12 @@ function updateSummary() {
   $("#sumPrice").textContent = p ? p.price : "0";
   $("#payAmount").textContent = p ? p.price : "0";
   $("#payAmount2").textContent = p ? p.price : "0";
+  const exact = p ? Number(p.price).toFixed(2) : "0.00";
+  $("#sumExact").textContent = exact;
+  $("#payExact").textContent = exact;
+  $("#sumRef").textContent = state.ref;
   $("#refCode").textContent = state.ref;
+  $("#refCode2").textContent = state.ref;
   $("#refBox").hidden = false;
   $("#stickyName").textContent = p ? p.name : "";
   $("#stickyPrice").textContent = p ? p.price + " ج" : "";
@@ -1004,8 +1081,9 @@ async function copyText(text) {
   } catch (e) { return false; }
 }
 
-$$(".copy").forEach(btn => btn.addEventListener("click", async () => {
+$$(".copy[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
   const key = btn.dataset.copy;
+  if (!key) return;
   const value = key === "instapay" ? CONFIG.pay.instapay : CONFIG.pay.wallet;
   const ok = await copyText(value);
   if (ok) { flash(btn); showToast("تم نسخ الرقم: " + value); }
@@ -1017,11 +1095,11 @@ $("#copyAll").addEventListener("click", async () => {
   const txt = [
     "بيانات التحويل",
     "الباقة: " + p.name + " (" + p.hours + ")",
-    "المبلغ: " + p.price + " جنيه",
+    "المبلغ المطلوب: " + Number(p.price).toFixed(2) + " جنيه بالظبط",
+    "المستلم: " + CONFIG.payName,
     "إنستاباي: " + CONFIG.pay.instapay,
     "محفظة الكاش: " + CONFIG.pay.wallet,
-    "باسم: " + CONFIG.payName,
-    "كود الحجز: " + state.ref
+    "كود الحجز (اكتبه في ملاحظات التحويل): " + state.ref
   ].join("\n");
   const ok = await copyText(txt);
   showToast(ok ? "تم نسخ بيانات التحويل" : "مقدرتش أنسخ — خد الأرقام من الصفحة");
@@ -1115,13 +1193,14 @@ function fieldState() {
     name: name.length >= 3,
     phone: egyptPhone.test(phone),
     grade: !!gradeEl.value && list.includes(gradeEl.value),
-    shot: !!state.shot
+    shot: !!state.shot,
+    ack: !!($("#chkShot") && $("#chkShot").checked)
   };
 }
 
 function updateSendState() {
   const s = fieldState();
-  const ready = s.pkg && s.name && s.phone && s.grade && s.shot;
+  const ready = s.pkg && s.name && s.phone && s.grade && s.shot && s.ack;
   const mark = (id, ok, t) => {
     if (!t) return;
     const f = $(id); f.classList.toggle("invalid", !ok);
@@ -1140,7 +1219,8 @@ function updateSendState() {
     : !s.name ? "اكتب اسمك."
     : !s.phone ? "اكتب رقم واتساب صحيح (11 رقم)."
     : !s.grade ? "اختار صفك الدراسي."
-    : "اختار صورة التحويل.";
+    : !s.shot ? "اختار صورة التحويل."
+    : "أكّد إن الصورة فيها المبلغ والتاريخ ورقم العملية والاسم.";
   return ready;
 }
 
@@ -1157,7 +1237,9 @@ function buildMessage() {
     "عايز أحجز: " + p.name,
     "المدة: " + p.hours + " — " + p.mode,
     "المبلغ: " + p.price + " جنيه",
-    "كود الحجز: " + state.ref,
+    "كود الحجز (اكتبه في ملاحظات التحويل): " + state.ref,
+    "المبلغ بالمليم: " + Number(p.price).toFixed(2) + " جنيه",
+    "اسم المستلم: " + CONFIG.payName,
     "طريقة التحويل: " + (state.method === "instapay" ? "إنستاباي" : "محفظة كاش"),
     "الاسم: " + nameEl.value.trim(),
     "رقم الواتساب: " + cleanPhone(phoneEl.value),
@@ -1170,28 +1252,88 @@ function buildMessage() {
   return lines.join("\n");
 }
 
+const SENDLOG_KEY = "mi-sendlog-v1";
+const BOOKS_KEY = "mi-bookings-v1";
+function readStore(k, d) { try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } }
+function writeStore(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
 $("#sendBtn").addEventListener("click", () => {
   const s = fieldState();
-  if (!(s.pkg && s.name && s.phone && s.grade && s.shot)) {
+  if (!(s.pkg && s.name && s.phone && s.grade)) {
     touched = { name: true, phone: true, grade: true };
     updateSendState();
     const firstBad = $("#fName").classList.contains("invalid") ? $("#fName")
       : $("#fPhone").classList.contains("invalid") ? $("#fPhone")
       : $("#fGrade").classList.contains("invalid") ? $("#fGrade") : null;
     if (firstBad) { firstBad.scrollIntoView({ behavior: "smooth", block: "center" }); firstBad.querySelector("input,select").focus({ preventScroll: true }); }
-    else if (!s.shot) {
-      drop.classList.add("invalid");
-      $("#shotErr").classList.add("show");
-      drop.scrollIntoView({ behavior: "smooth", block: "center" });
-      showToast("ارفع صورة التحويل الأول — هي اللي بتأكد الحجز");
-      return;
-    }
     showToast("لسه فيه بيانات ناقصة");
     return;
   }
+  if (!s.shot) {
+    drop.classList.add("invalid");
+    $("#shotErr").classList.add("show");
+    drop.scrollIntoView({ behavior: "smooth", block: "center" });
+    showToast("ارفع صورة التحويل الأول — هي اللي بتأكد الحجز");
+    return;
+  }
+  if (!s.ack) {
+    $("#chkShot").focus();
+    showToast("أكّد الأول إن السكرين فيه المبلغ والتاريخ ورقم العملية والاسم");
+    return;
+  }
+  const now = Date.now();
+  const log = readStore(SENDLOG_KEY, []).filter(t => now - t < 10 * 60 * 1000);
+  if (log.length >= 3) {
+    showToast("بعته 3 مرات في آخر 10 دقايق — استنى شوية أو كلّمه على واتساب");
+    return;
+  }
+  const phone = cleanPhone(phoneEl.value);
+  const books = readStore(BOOKS_KEY, []);
+  const dup = books.find(b => b.code === state.ref && b.phone === phone && now - b.ts < 30 * 60 * 1000);
+  if (dup) {
+    showToast("الحجز ده اتبعت قبل كده بنفس الكود — متبعتوش تاني، استنى رد المهندس");
+    return;
+  }
+  const p = currentPkg();
   const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(buildMessage());
+  const btn = $("#sendBtn");
+  btn.disabled = true;
   window.open(url, "_blank", "noopener");
+  log.push(now); writeStore(SENDLOG_KEY, log);
+  books.push({
+    code: state.ref, ts: now, name: nameEl.value.trim(), phone: phone,
+    pkg: p.name, price: p.price, track: p.track, status: "pending"
+  });
+  writeStore(BOOKS_KEY, books);
+  $("#afterRef").textContent = state.ref;
+  $("#afterSend").classList.add("show");
   showToast("فتحنا واتساب — ابعت الصورة في نفس المحادثة");
+  setTimeout(() => { btn.disabled = false; }, 4000);
+});
+
+$("#newBooking").addEventListener("click", () => {
+  state.ref = makeRef();
+  state.shot = null;
+  $("#preview").classList.remove("on");
+  $("#previewImg").removeAttribute("src");
+  $("#inShot").value = "";
+  drop.querySelector(".t").textContent = "اضغط واختار صورة التحويل";
+  drop.classList.remove("invalid");
+  $("#shotErr").classList.remove("show");
+  $("#chkShot").checked = false;
+  $("#afterSend").classList.remove("show");
+  updateSummary();
+  updateSendState();
+  saveDraft();
+  $("#booking").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+$("#chkShot").addEventListener("change", updateSendState);
+
+$("#copyRef").addEventListener("click", async () => {
+  const ok = await copyText(state.ref);
+  if (ok) { flash($("#copyRef")); showToast("تم نسخ كود الحجز: " + state.ref); }
+  else showToast("مقدرتش أنسخ — الكود: " + state.ref);
 });
 
 /* ---------- draft (local only) ---------- */
