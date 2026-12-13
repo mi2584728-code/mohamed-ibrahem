@@ -986,14 +986,14 @@ function buildMessage() {
   const phone = cleanPhone(phoneEl.value);
   const grade = gradeEl.value;
   return [
-    "السلام عليكم بشمهندس محمد \uD83D\uDC4B",
+    "السلام عليكم بشمهندس محمد،",
     "عايز أحجز: " + p.name,
     "المدة: " + p.hours + " — " + p.mode,
     "المبلغ: " + p.price + " جنيه",
     "الاسم: " + name,
     "رقم الواتساب: " + phone,
     "الصف الدراسي: " + grade,
-    "هبعت لحضرتك سكرين شوت التحويل في الرسالة اللي بعدها \uD83D\uDC47"
+    "هبعت لحضرتك سكرين شوت التحويل في الرسالة اللي بعدها"
   ].join("\n");
 }
 
@@ -1017,7 +1017,7 @@ $("#sendBtn").addEventListener("click", () => {
 
 /* ---------- whatsapp question links ---------- */
 const questionUrl = "https://wa.me/" + CONFIG.whatsapp + "?text=" +
-  encodeURIComponent("السلام عليكم بشمهندس محمد \uD83D\uDC4B عندي سؤال عن حصص ICT والبرمجة.");
+  encodeURIComponent("السلام عليكم بشمهندس محمد، عندي سؤال عن حصص ICT والبرمجة.");
 $$("[data-wa-question]").forEach(a => { a.href = questionUrl; });
 
 /* ---------- chrome: header, reveal, bar ---------- */
