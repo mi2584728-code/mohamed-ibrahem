@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحقق من حجزك — محمد إبراهيم</title>
+<meta name="description" content="اكتب كود الحجز بتاعك وشوف بيانات الطلب اللي بعته، والحالة اللي متسجلة على الجهاز ده.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070E18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#070E18;--panel:#0D1B2C;--line:rgba(255,255,255,.09);--text:#EAF1F9;--muted:#93A7BC;
+  --blue:#2E8BFF;--warm:#FF9B45;--ok:#3DD68C;--warn:#FFC38A;
+  --display:'Noto Kufi Arabic','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --body:'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;
+  --mono:'Space Grotesk','IBM Plex Sans Arabic',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.75;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 480px at 85% -10%,rgba(46,139,255,.16),transparent 60%),radial-gradient(700px 420px at 10% 0%,rgba(255,155,69,.10),transparent 60%);}
+a{color:#9BC7FF}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{padding:22px 0 6px;display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,var(--blue),#0A4E9E);display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:14px}
+.brand b{display:block;font-family:var(--display);font-size:15px}
+.brand span{display:block;font-size:10.5px;letter-spacing:.18em;color:var(--muted);font-family:var(--mono)}
+.back{margin-inline-start:auto;font-size:13px;text-decoration:none;color:var(--muted)}
+h1{font-family:var(--display);font-size:clamp(24px,5vw,34px);line-height:1.4;margin:26px 0 8px}
+.lead{color:#B9CBDD;font-size:14.5px;margin:0 0 22px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:18px;padding:18px}
+label{display:block;font-size:13px;color:#CFE0EF;margin-bottom:8px}
+input[type=text]{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;
+  font-family:var(--mono);font-size:16px;letter-spacing:.08em;text-align:center;text-transform:uppercase;direction:ltr}
+input[type=text]:focus{outline:2px solid rgba(46,139,255,.6);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:12px;border:0;cursor:pointer;
+  font-family:var(--body);font-size:15px;font-weight:600;background:linear-gradient(180deg,#FFB570,#FF9B45);color:#20140A;text-decoration:none}
+.btn.block{width:100%;margin-top:12px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:#DCE8F5}
+.res{margin-top:18px;display:none}
+.res.on{display:block}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px;color:#B9CBDD;border-bottom:1px dashed rgba(255,255,255,.07)}
+.row:last-child{border-bottom:0}
+.row b{color:#fff;font-weight:600}
+.badge{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.badge.pending{background:rgba(255,155,69,.14);color:var(--warn);border:1px solid rgba(255,155,69,.4)}
+.badge.ok{background:rgba(61,214,140,.14);color:#9BE8BF;border:1px solid rgba(61,214,140,.4)}
+.badge.review{background:rgba(255,142,122,.14);color:#FFB0A2;border:1px solid rgba(255,142,122,.4)}
+.note{margin-top:14px;font-size:12.8px;color:var(--muted);line-height:1.9}
+.empty{margin-top:18px;display:none;padding:16px;border:1px dashed rgba(255,255,255,.18);border-radius:14px;font-size:13.5px;color:#CFE0EF}
+.empty.on{display:block}
+footer{margin:34px 0 40px;font-size:12.5px;color:#6E8299;text-align:center}
+@media (prefers-reduced-motion:no-preference){.res.on{animation:f .35s ease both}@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="logo">M.I</span>
+    <span class="brand"><b>محمد إبراهيم</b><span>ICT &amp; PROGRAMMING</span></span>
+    <a class="back" href="index.html">رجوع للموقع</a>
+  </header>
+
+  <h1>تحقق من حجزك</h1>
+  <p class="lead">اكتب كود الحجز اللي وصلك (زي MI-XXXX) وشوف بيانات الطلب اللي بعته.</p>
+
+  <div class="card">
+    <label for="code">كود الحجز</label>
+    <input id="code" type="text" inputmode="latin" autocomplete="off" placeholder="MI-XXXX" maxlength="10">
+    <button class="btn block" id="go">اعرض حجزي</button>
+    <div class="res" id="res">
+      <div class="row"><span>الكود</span><b id="rCode" dir="ltr"></b></div>
+      <div class="row"><span>الباقة</span><b id="rPkg"></b></div>
+      <div class="row"><span>المبلغ</span><b id="rPrice"></b></div>
+      <div class="row"><span>الاسم</span><b id="rName"></b></div>
+      <div class="row"><span>وقت الإرسال</span><b id="rTime"></b></div>
+      <div id="rBadge" class="badge pending">مستني التحقق من التحويل</div>
+      <p class="note" id="rNote"></p>
+      <a class="btn ghost block" id="rWa" href="#" target="_blank" rel="noopener">اسأل عن حالة الحجز على واتساب</a>
+    </div>
+    <div class="empty" id="empty">
+      مفيش حجز بالكود ده متسجل على الجهاز ده. الكود بيتسجل على الجهاز اللي بعت منه الحجز بس —
+      لو بعت من موبايل تاني، افتح الصفحة من نفس الجهاز، أو اسأل على واتساب بالكود بتاعك.
+      <a class="btn ghost block" id="eWa" href="#" target="_blank" rel="noopener">اسأل على واتساب</a>
+    </div>
+    <p class="note">
+      الصفحة دي بتقرا الحجز من ذاكرة المتصفح على جهازك، مش من سيرفر. يعني الحالة اللي بتشوفها هي آخر حالة اتسجلت هنا،
+      والتأكيد الحقيقي بيحصل في واتساب بعد مطابقة التحويل في تطبيق البنك. مفيش تأكيد آلي.
+    </p>
+  </div>
+  <footer>© <span id="year">2026</span> محمد إبراهيم — مدرس ICT وبرمجة</footer>
+</div>
+<script>
+const WA = "201223291624";
+const BOOKS_KEY = "mi-bookings-v1";
+const $ = s => document.querySelector(s);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function readBooks(){ try { return JSON.parse(localStorage.getItem(BOOKS_KEY) || "[]") || []; } catch(e){ return []; } }
+
+const params = new URLSearchParams(location.search);
+const qCode = (params.get("code") || "").toUpperCase().trim();
+if (qCode) $("#code").value = qCode;
+
+function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
+
+function statusInfo(book){
+  const s = params.get("s");
+  if (s === "ok") return { cls:"ok", txt:"اتأكد الحجز", note:"الحالة دي جاية من لينك بعته لك المهندس — الصفحة نفسها مش بتتحقق من التحويل." };
+  if (s === "review") return { cls:"review", txt:"محتاج مراجعة", note:"المهندس محتاج يراجع التحويل — كلمه على واتساب بالكود." };
+  if (book && book.status === "paid") return { cls:"ok", txt:"متعلّم كمدفوع على الجهاز ده", note:"العلم ده اتحط على الجهاز ده. التأكيد النهائي في واتساب." };
+  return { cls:"pending", txt:"مستني التحقق من التحويل", note:"لسه مفيش تأكيد. لو حوّلت، ابعت السكرين على واتساب بنفس الكود." };
+}
+
+function show(book){
+  const st = statusInfo(book);
+  $("#rCode").textContent = book.code;
+  $("#rPkg").textContent = book.pkg || "—";
+  $("#rPrice").textContent = (Number(book.price) || 0).toFixed(2) + " جنيه";
+  $("#rName").textContent = book.name || "—";
+  $("#rTime").textContent = new Date(book.ts).toLocaleString("ar-EG", { dateStyle:"medium", timeStyle:"short" });
+  const b = $("#rBadge");
+  b.className = "badge " + st.cls;
+  b.textContent = st.txt;
+  $("#rNote").textContent = st.note;
+  $("#rWa").href = waLink("السلام عليكم بشمهندس محمد، بستفسر عن حجز بكود " + book.code + " — " + (book.pkg || "") + " — المبلغ " + (Number(book.price)||0).toFixed(2) + " جنيه.");
+  $("#res").classList.add("on");
+  $("#empty").classList.remove("on");
+}
+
+function notFound(code){
+  $("#res").classList.remove("on");
+  $("#empty").classList.add("on");
+  $("#eWa").href = waLink("السلام عليكم بشمهندس محمد، عايز أستفسر عن حجز بكود " + (code || "") + ".");
+}
+
+function lookup(){
+  const code = ($("#code").value || "").toUpperCase().trim();
+  if (!code) { $("#code").focus(); notFound(""); return; }
+  const books = readBooks();
+  const found = books.filter(b => b.code === code).sort((a,b) => b.ts - a.ts)[0];
+  if (found) show(found); else notFound(code);
+}
+
+$("#go").addEventListener("click", lookup);
+$("#code").addEventListener("keydown", e => { if (e.key === "Enter") lookup(); });
+if (qCode) lookup();
+</script>
+</body>
+</html>
