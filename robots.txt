@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /check.html
+
+Sitemap: https://mi2584728-code.github.io/mohamed-ibrahem/sitemap.xml
