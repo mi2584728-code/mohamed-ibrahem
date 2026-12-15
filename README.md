@@ -32,3 +32,8 @@
 ## التقنية
 
 HTML + CSS + JavaScript، بدون سيرفر وبدون مكتبات ولا خطوة بناء، والموقع ساكن على GitHub Pages. البيانات بتتخزن في `localStorage`، وملف الـ PDF بيتولّد في المتصفح.
+
+## التشغيل / Run it
+
+افتح `index.html` في أي متصفح — مفيش تثبيت، ومفيش build، ومفيش خادم.
+Open `index.html` in a browser. Nothing to install, nothing to build, no server.
